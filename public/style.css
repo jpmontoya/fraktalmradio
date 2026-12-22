@@ -55,7 +55,7 @@ body::before {
   background:
     radial-gradient(110% 70% at 75% 0%, rgba(214, 33, 33, .12), transparent 62%),
     linear-gradient(180deg, rgba(10, 9, 8, .68), rgba(10, 9, 8, .9) 52%, var(--ink) 100%),
-    url("/images/fondo.jpg") center / cover no-repeat;
+    url("../images/fondo.jpg") center / cover no-repeat;
 }
 
 /* Grano de cinta, muy bajo. */
