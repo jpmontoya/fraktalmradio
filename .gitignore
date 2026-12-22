@@ -1,3 +1,5 @@
 Colores.txt
 Usuarios y claves.txt
 /node_modules/
+/music/*
+!/music/.gitkeep

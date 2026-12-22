@@ -1,6 +1,7 @@
 const express = require("express");
 const path = require("path");
 const hbs = require("hbs");
+const broadcast = require("./lib/music/broadcast");
 
 const app = express();
 
@@ -20,7 +21,10 @@ app.use(express.json());
 app.set('view engine', 'hbs');
 
 //Define Routes
+app.use('/music', require('./routes/music'));
 app.use('/', require('./routes/pages'));
+
+broadcast.start();
 
 app.listen(process.env.PORT || 5000, () => {
     console.log("Server started on Port 5000");
