@@ -1,0 +1,43 @@
+<section class="news" id="noticias" aria-labelledby="noticias-title">
+    <div class="section-head">
+        <h2 class="section-head__title" id="noticias-title">Noticias</h2>
+        <span class="section-head__rule" aria-hidden="true"></span>
+        <p class="section-head__note">Boletín de la cabina</p>
+    </div>
+
+    {{#if noticias.length}}
+    <div class="news__list">
+        {{#each noticias}}
+        {{#if destacada}}
+        <article class="news__lead">
+            <time class="news__date" datetime="{{fecha}}">{{fechaVisible}}</time>
+            <h3 class="news__headline">{{titulo}}</h3>
+            <p class="news__summary">{{resumen}}</p>
+            {{#if enlace}}
+            <a class="news__link" href="{{enlace}}" target="_blank" rel="noopener">{{enlaceTexto}}</a>
+            {{/if}}
+        </article>
+        {{/if}}
+        {{/each}}
+
+        <ul class="news__briefs">
+            {{#each noticias}}
+            {{#unless destacada}}
+            <li class="news__brief">
+                <time class="news__brief-date" datetime="{{fecha}}">{{fechaVisible}}</time>
+                <div class="news__brief-body">
+                    <h3 class="news__brief-title">{{titulo}}</h3>
+                    <p class="news__brief-summary">{{resumen}}</p>
+                    {{#if enlace}}
+                    <a class="news__brief-link" href="{{enlace}}" target="_blank" rel="noopener">{{enlaceTexto}}</a>
+                    {{/if}}
+                </div>
+            </li>
+            {{/unless}}
+            {{/each}}
+        </ul>
+    </div>
+    {{else}}
+    <p class="updates__empty">Todavía no hay noticias publicadas. El próximo boletín sale por Facebook.</p>
+    {{/if}}
+</section>

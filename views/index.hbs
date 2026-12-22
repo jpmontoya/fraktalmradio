@@ -1,176 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
-        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
-    <link rel="stylesheet" href="/style.css">
-    <link rel="icon" href="/images/Logo.png">
-    <script src="https://kit.fontawesome.com/71ec5aa519.js" crossorigin="anonymous"></script>
-
-    <title>FRAKTAL</title>
+    {{> head title="FRAKTAL — Radio online 24 horas de metal colombiano" description="Radio online 24 horas de metal underground colombiano. Bandas locales, entrevistas y la cinta corriendo sin parar."}}
 </head>
 
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <div class="d-flex flex-column" style="height: 100vh;">
-        <nav class="navbar navbar-expand-lg">
-            <img style="height: 60px;" src="/images/Logo.png">
-            <div class="col d-none d-lg-block">
-                <h5 style="color: #D62121; margin-bottom: 0px;">F R A K T A L</h5>
-                <h6>DONDE YACE EL METAL</h6>
-            </div>
-            <button class="navbar-toggler ml-auto" style="color: #D62121;" type="button" data-toggle="collapse"
-                data-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <i class="fas fa-bars fa-2x"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
-                <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-                    <li class="nav-item"><a class="nav-link active" href="/">RADIO</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/sorteos">SORTEOS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/entrevistas">ENTREVISTAS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/sobrenosotros">SOBRE NOSOTROS</a></li>
-                </ul>
-            </div>
-        </nav>
-        <!--*****************************************************Body************************************************************************-->
-        <div class="d-flex flex-column justify-content-around align-items-center" style="height: 86%;">
-            <div class="d-flex d-md-none flex-column" style="width: 60%;">
-                <img src="/images/Logo.png" alt="logo" width="100%" height="100%">
-            </div>
-            <div class="d-none d-md-flex flex-column" style="width: 60%;">
-                <h5 class="mb-0"
-                    style="text-align: center; color: white; background-color: rgba(0, 0, 0, 0.5); padding: 10px;">
-                    BANDAS
-                    LOCALES</h5>
+    {{> nav active="radio"}}
 
-                <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+    <main id="contenido">
+        <section class="hero">
+            <div class="wrap hero__grid">
+                <div class="hero__intro">
+                    <h1 class="hero__title">
+                        <span class="hero__name">Fraktal</span>
+                        <span class="hero__tag">Donde yace el metal</span>
+                    </h1>
+                    <p class="hero__lede">Radio online 24 horas para la escena metalera colombiana. Bandas locales, entrevistas y la cinta corriendo sin parar.</p>
 
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <img class="d-block w-100 imgBanner" src="images/banner/Portada.jpg"
-                                onclick="window.open('https://www.facebook.com/FraktalMRadio/', '_blank');"
-                                alt="First slide">
+                    <div class="deck" role="group" aria-label="Reproductor de radio en vivo">
+                        <div class="deck__top">
+                            <span class="deck__lamp" aria-hidden="true"></span>
+                            <span class="deck__status" data-live-label>En pausa</span>
+                            <span class="deck__counter" data-counter aria-hidden="true">00:00</span>
                         </div>
-                        <div class="carousel-item">
-                            <img class="d-block w-100 imgBanner" src="images/banner/DiamondChazer.jpg"
-                                onclick="window.open('https://www.facebook.com/DiamondChazer/', '_blank');"
-                                alt="Second slide">
+
+                        <div class="deck__window" aria-hidden="true">
+                            <span class="reel"></span>
+                            <span class="reel"></span>
                         </div>
-                        <div class="carousel-item">
-                            <img class="d-block w-100 imgBanner" src="images/banner/Ads.jpg"
-                                onclick="window.open('https://www.facebook.com/ADSHeavyMetal/', '_blank');"
-                                alt="Third slide">
+
+                        <div class="deck__vu" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
                         </div>
-                        <div class="carousel-item">
-                            <img class="d-block w-100 imgBanner" src="images/banner/Bruja.jpg"
-                                onclick="window.open('https://www.facebook.com/brujametal/', '_blank');"
-                                alt="Fouor slide">
-                        </div>
-                        <div class="carousel-item">
-                            <img class="d-block w-100 imgBanner" src="images/banner/SteelHammer.jpg"
-                                onclick="window.open('https://www.facebook.com/SteelHammerAttack/', '_blank');"
-                                alt="Five slide">
-                        </div>
-                        <div class="carousel-item">
-                            <img class="d-block w-100 imgBanner" src="images/banner/NocturnalEvil.jpg"
-                                onclick="window.open('https://www.facebook.com/NocturnalEvil/', '_blank');"
-                                alt="Six slide">
-                        </div>
-                        <div class="carousel-item">
-                            <img class="d-block w-100 imgBanner" src="images/banner/Desecration.jpg"
-                                onclick="window.open('https://www.facebook.com/DesecrationMedellin/', '_blank');"
-                                alt="Seven slide">
+
+                        <div class="deck__transport">
+                            <button class="key" type="button" data-volume-down aria-label="Bajar volumen">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z"/></svg>
+                            </button>
+                            <button class="key key--play play-toggle" type="button" data-play aria-pressed="false" aria-label="Reproducir la radio en vivo">
+                                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"/></svg>
+                                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                            </button>
+                            <button class="key" type="button" data-volume-up aria-label="Subir volumen">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+                            </button>
+                            <div class="deck__volume" data-volume-level aria-hidden="true">
+                                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                            </div>
                         </div>
                     </div>
-                    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="sr-only">Previous</span>
-                    </a>
-                    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="sr-only">Next</span>
-                    </a>
                 </div>
-            </div>
 
-            <div class="d-flex d-md-none flex-row justify-content-around" style="width: 100%;">
-                <a class="btn" onclick="lowVolumn()" type="button" name="Hover"><i class="fas fa-minus"></i></a>
-                <a class="btn" onclick="togglePlay()" type="button"><i id="iconPlay1" class="fas fa-play"></i></a>
-                <a class="btn" onclick="highVolumn()" id='btnMore' type="button" name="Hover"><i
-                        class="fas fa-plus"></i></a>
-            </div>
+                <aside class="hero__feature" aria-label="Banda destacada">
+                    <div class="feature__frame">
+                        <div class="feature__slides" data-carousel>
+                            <a class="feature__slide is-active" data-slide data-band="Fraktal" data-tag="Radio online" href="https://www.facebook.com/FraktalMRadio/" target="_blank" rel="noopener" aria-label="Fraktal en Facebook">
+                                <img src="/images/banner/Portada.jpg" alt="Fraktal, radio online 24 horas" width="1000" height="400">
+                            </a>
+                            <a class="feature__slide" data-slide data-band="Diamond Chazer" data-tag="Escena local" tabindex="-1" href="https://www.facebook.com/DiamondChazer/" target="_blank" rel="noopener" aria-label="Diamond Chazer en Facebook">
+                                <img src="/images/banner/DiamondChazer.jpg" alt="Diamond Chazer" width="1000" height="400" loading="lazy">
+                            </a>
+                            <a class="feature__slide" data-slide data-band="ADS Heavy Metal" data-tag="Escena local" tabindex="-1" href="https://www.facebook.com/ADSHeavyMetal/" target="_blank" rel="noopener" aria-label="ADS Heavy Metal en Facebook">
+                                <img src="/images/banner/Ads.jpg" alt="ADS Heavy Metal" width="1000" height="400" loading="lazy">
+                            </a>
+                            <a class="feature__slide" data-slide data-band="Bruja" data-tag="Escena local" tabindex="-1" href="https://www.facebook.com/brujametal/" target="_blank" rel="noopener" aria-label="Bruja en Facebook">
+                                <img src="/images/banner/Bruja.jpg" alt="Bruja" width="1000" height="400" loading="lazy">
+                            </a>
+                            <a class="feature__slide" data-slide data-band="Steel Hammer" data-tag="Escena local" tabindex="-1" href="https://www.facebook.com/SteelHammerAttack/" target="_blank" rel="noopener" aria-label="Steel Hammer en Facebook">
+                                <img src="/images/banner/SteelHammer.jpg" alt="Steel Hammer" width="1000" height="400" loading="lazy">
+                            </a>
+                            <a class="feature__slide" data-slide data-band="Nocturnal Evil" data-tag="Escena local" tabindex="-1" href="https://www.facebook.com/NocturnalEvil/" target="_blank" rel="noopener" aria-label="Nocturnal Evil en Facebook">
+                                <img src="/images/banner/NocturnalEvil.jpg" alt="Nocturnal Evil" width="1000" height="400" loading="lazy">
+                            </a>
+                            <a class="feature__slide" data-slide data-band="Desecration" data-tag="Escena local" tabindex="-1" href="https://www.facebook.com/DesecrationMedellin/" target="_blank" rel="noopener" aria-label="Desecration en Facebook">
+                                <img src="/images/banner/Desecration.jpg" alt="Desecration" width="1000" height="400" loading="lazy">
+                            </a>
+                        </div>
 
-            <div class="d-none d-md-flex flex-row justify-content-around" style="width: 40%;">
-                <a class="btn" onclick="lowVolumn()" type="button" name="Hover"><i class="fas fa-minus"></i></a>
-                <a class="btn" onclick="togglePlay()" type="button"><i id="iconPlay2" class="fas fa-play"></i></a>
-                <a class="btn" onclick="highVolumn()" id='btnMore' type="button" name="Hover"><i
-                        class="fas fa-plus"></i></a>
+                        <div class="feature__labelbar" aria-live="polite">
+                            <span class="feature__band" data-band-label>Fraktal</span>
+                            <span class="feature__tag" data-tag-label>Radio online</span>
+                        </div>
+
+                        <button class="feature__nav feature__nav--prev" type="button" data-carousel-prev aria-label="Banda anterior">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg>
+                        </button>
+                        <button class="feature__nav feature__nav--next" type="button" data-carousel-next aria-label="Siguiente banda">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 7.4 10 6l6 6-6 6-1.4-1.4L13.2 12z"/></svg>
+                        </button>
+
+                        <div class="feature__dots" data-carousel-dots role="group" aria-label="Elegir banda"></div>
+                    </div>
+                </aside>
             </div>
-            <h4 id="someshit" style="color: white;"></h4>
+        </section>
+
+        <div class="wrap updates">
+            {{> noticias}}
+            {{> conciertos}}
         </div>
-        <!--*****************************************************Footer************************************************************************-->
-        <div class="d-flex flex-row justify-content-center align-items-center"
-            style="padding: 1%; color: white; background-color: rgba(0, 0, 0, 0.5);">
-            <h6>© 2020 Copyright FRAKTAL</h6>
-        </div>
-    </div>
 
-    <div>
+        <section class="shelf" aria-labelledby="shelf-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-head__title" id="shelf-title">Bandas locales</h2>
+                    <span class="section-head__rule" aria-hidden="true"></span>
+                    <p class="section-head__note">Cintas de la escena</p>
+                </div>
 
-        <!--<audio id="player" src="https://stream.zeno.fm/2xamg6gu88quv"></audio>-->
-        <audio id="player" src="https://node-11.zeno.fm:443/2xamg6gu88quv"></audio>
+                <ul class="shelf__list">
+                    <li>
+                        <a class="tape" href="https://www.facebook.com/DiamondChazer/" target="_blank" rel="noopener" aria-label="Diamond Chazer en Facebook">
+                            <img src="/images/banner/DiamondChazer.jpg" alt="" width="1000" height="400" loading="lazy">
+                            <span class="tape__label">Diamond Chazer</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tape" href="https://www.facebook.com/ADSHeavyMetal/" target="_blank" rel="noopener" aria-label="ADS Heavy Metal en Facebook">
+                            <img src="/images/banner/Ads.jpg" alt="" width="1000" height="400" loading="lazy">
+                            <span class="tape__label">ADS Heavy Metal</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tape" href="https://www.facebook.com/brujametal/" target="_blank" rel="noopener" aria-label="Bruja en Facebook">
+                            <img src="/images/banner/Bruja.jpg" alt="" width="1000" height="400" loading="lazy">
+                            <span class="tape__label">Bruja</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tape" href="https://www.facebook.com/SteelHammerAttack/" target="_blank" rel="noopener" aria-label="Steel Hammer en Facebook">
+                            <img src="/images/banner/SteelHammer.jpg" alt="" width="1000" height="400" loading="lazy">
+                            <span class="tape__label">Steel Hammer</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tape" href="https://www.facebook.com/NocturnalEvil/" target="_blank" rel="noopener" aria-label="Nocturnal Evil en Facebook">
+                            <img src="/images/banner/NocturnalEvil.jpg" alt="" width="1000" height="400" loading="lazy">
+                            <span class="tape__label">Nocturnal Evil</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="tape" href="https://www.facebook.com/DesecrationMedellin/" target="_blank" rel="noopener" aria-label="Desecration en Facebook">
+                            <img src="/images/banner/Desecration.jpg" alt="" width="1000" height="400" loading="lazy">
+                            <span class="tape__label">Desecration</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
 
-        <script>
-            var myAudio = document.getElementById("player");
-            var isPlaying = false;
-            var icon_play1 = document.getElementById("iconPlay1");
-            var icon_play2 = document.getElementById("iconPlay2");
+    {{> footer}}
+    {{> player}}
 
-            function togglePlay() {
-                if (isPlaying) {
-                    myAudio.pause();
-
-                } else {
-                    document.getElementById("player").load();
-                    //document.getElementById("someshit").innerHTML = document.getElementById("player").volume;
-                    myAudio.play();
-                }
-            };
-
-            function lowVolumn() {
-                document.getElementById('player').volume -= 0.1;
-            }
-
-            function highVolumn() {
-                document.getElementById('player').volume += 0.1;
-            }
-
-            myAudio.onplaying = function () {
-                isPlaying = true;
-                icon_play1.className = "fas fa-pause";
-                icon_play2.className = "fas fa-pause";
-            };
-            myAudio.onpause = function () {
-                isPlaying = false;
-                icon_play1.className = "fas fa-play";
-                icon_play2.className = "fas fa-play";
-            };
-        </script>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
-        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
-        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
-        crossorigin="anonymous"></script>
+    <script src="/ui.js" defer></script>
+    <script src="/player.js" defer></script>
 </body>
 
 </html>

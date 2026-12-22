@@ -1,0 +1,32 @@
+<section class="agenda" id="conciertos" aria-labelledby="conciertos-title">
+    <div class="section-head">
+        <h2 class="section-head__title" id="conciertos-title">Conciertos</h2>
+        <span class="section-head__rule" aria-hidden="true"></span>
+        <p class="section-head__note">Próximas fechas</p>
+    </div>
+
+    {{#if conciertos.length}}
+    <ol class="agenda__list">
+        {{#each conciertos}}
+        <li class="agenda__item">
+            <a class="agenda__row{{#if proximo}} is-next{{/if}}" href="{{enlace}}" target="_blank" rel="noopener" aria-label="Ver {{banda}} en Facebook">
+                <time class="agenda__date" datetime="{{fecha}}">
+                    <span class="agenda__day">{{dia}}</span>
+                    <span class="agenda__month">{{mes}}</span>
+                </time>
+                <div class="agenda__body">
+                    <h3 class="agenda__band">{{banda}}</h3>
+                    <p class="agenda__place">
+                        <span>{{lugar}}</span>
+                        {{#if detalle}}<span class="agenda__venue">{{detalle}}</span>{{/if}}
+                    </p>
+                </div>
+                {{#if proximo}}<span class="tape-tag agenda__tag">Próximo</span>{{/if}}
+            </a>
+        </li>
+        {{/each}}
+    </ol>
+    {{else}}
+    <p class="updates__empty">Sin conciertos anunciados por ahora. Las fechas nuevas se publican en Facebook.</p>
+    {{/if}}
+</section>

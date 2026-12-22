@@ -1,7 +1,13 @@
 const express = require("express");
 const path = require("path");
+const hbs = require("hbs");
 
 const app = express();
+
+hbs.registerPartials(path.join(__dirname, "./views/partials"));
+hbs.registerHelper("is", function (a, b) {
+    return a === b;
+});
 
 const publicDirectory = path.join(__dirname, './public');
 app.use(express.static(publicDirectory));

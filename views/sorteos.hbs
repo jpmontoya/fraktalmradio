@@ -1,183 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
-        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
-    <link rel="stylesheet" href="/style.css">
-    <link rel="icon" href="images/Logo.png">
-    <script src="https://kit.fontawesome.com/71ec5aa519.js" crossorigin="anonymous"></script>
-
-    <title>SORTEOS</title>
+    {{> head title="Sorteos — FRAKTAL" description="Sorteos de FRAKTAL: bases, aclaraciones y el próximo anuncio para la escena metalera colombiana."}}
 </head>
 
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+    {{> nav active="sorteos"}}
 
-    <div class="d-flex flex-column" style="height: 100vh;">
-        <nav class="navbar navbar-expand-lg">
-            <img style="height: 60px;" src="/images/Logo.png">
-            <div class="col d-none d-lg-block">
-                <h5 style="color: #D62121; margin-bottom: 0px;">F R A K T A L</h5>
-                <h6>DONDE YACE EL METAL</h6>
+    <main id="contenido">
+        <section class="page-head">
+            <div class="wrap">
+                <h1 class="page-title">Sorteos</h1>
+                <p class="page-lede">Rondas de material para las bandas locales. Aquí quedan las bases y el aviso de la próxima cinta.</p>
             </div>
-            <button class="navbar-toggler ml-auto" style="color: #D62121;" type="button" data-toggle="collapse"
-                data-target="#navbarTogglerDemo03" aria-controls="navbarTogglerDemo03" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <i class="fas fa-bars fa-2x"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarTogglerDemo03">
-                <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="/">RADIO</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="/sorteos">SORTEOS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/entrevistas">ENTREVISTAS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/sobrenosotros">SOBRE NOSOTROS</a></li>
-                </ul>
-            </div>
-        </nav>
+        </section>
 
-        <!--*****************************************************Body************************************************************************-->
-        <div class="d-flex flex-column justify-content-around align-items-center" style="height: 86%;">
-            <div class="card" style="width: 18rem; background-color: rgba(100, 0, 0, 0.5);">
-                <div class="card-body" style="color: white;">
-                    <p class="card-text">Los sorteos han acabado por el momento, pero seguiremos apoyando las bandas locales.</p>
-                    <p class="text-center">¡SIGUE ATENTO!</p>
-                </div>
-            </div>
-            <!--
-            <div class="d-flex flex-row align-items-center" style="width: 80%; height: 100vh;">
-                <div class="d-flex flex-row justify-content-between" style="width: 60%;">
-                    <img src="images/avatar.png" alt="portada album" style="width: 25vw; height: 25vw;">
-                    <div class="d-flex flex-column">
-                        <h2 class="bandTitle">Bruja</h2>
-                        <table class="ml-5">
-                            <thead>
-                                <tr>
-                                    <th scope="col"></th>
-                                    <th scope="col"></th>
-                                </tr>
-                            </thead>
-                            <tr>
-                                <th scope="row" style="text-align: center;"><i style="color: #D62121;"
-                                        class="fas fa-compact-disc fa-lg"></i></th>
-                                <td class="bandInfo">Blasfemias</td>
-                            </tr>
-                            <tr>
-                                <th scope="row" style="text-align: center;"><i style="color: #D62121;"
-                                        class="fas fa-map-marker-alt fa-lg"></i></th>
-                                <td class="bandInfo"><a
-                                        href="https://www.google.com/maps/place/Rionegro,+Antioquia/@6.1448358,-75.4091376,13z/data=!3m1!4b1!4m5!3m4!1s0x8e469f0f10c26bc9:0x76297df352b016c6!8m2!3d6.1490188!4d-75.3789523">Rionegro</a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row" style="text-align: center;"><i style="color: #D62121;"
-                                        class="fab fa-facebook-square fa-lg"></i>
-                                </th>
-                                <td class="bandInfo"><a href="https://www.facebook.com/brujametal">@Brujametal</a></td>
-                            </tr>
-                            <tr>
-                                <th scope="row" style="text-align: center;"><i style="color: #D62121;"
-                                        class="fab fa-facebook-squarefab fa-youtube fa-lg"></i></th>
-                                <td class="bandInfo"><a
-                                        href="https://www.youtube.com/channel/UCND-eXIfDZ9-gCv8MQ9ImjQ">Bruja Black
-                                        Thrash Metal</a></td>
-                            </tr>
-                            <tr>
-                                <th scope="row" style="text-align: center;"><i style="color: #D62121;"
-                                        class="fas fa-book-dead fa-lg"></i></th>
-                                <td class="bandInfo"><a
-                                        href="https://www.metal-archives.com/bands/Bruja/3540428059">Metal Archives</a>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row"></th>
-                                <td class="bandInfo">Juega: 13/Octubre/2019</td>
-                                </td>
-                            </tr>
-                        </table>
+        <section class="wrap" aria-labelledby="estado-title">
+            <div class="empty">
+                <div class="paused-cassette" aria-hidden="true">
+                    <div class="paused-cassette__reels">
+                        <span class="reel"></span>
+                        <span class="reel"></span>
                     </div>
+                    <span class="paused-cassette__label">En pausa</span>
                 </div>
-                <div class="d-flex flex-column" style="width: 40%;">
-
+                <div>
+                    <h2 class="empty__title" id="estado-title">Sin sorteos activos</h2>
+                    <p class="empty__text">Los sorteos están en pausa por el momento, pero seguimos apoyando a las bandas locales. Cuando vuelva la próxima ronda, la anunciamos primero en Facebook.</p>
+                    <a class="btn-link" href="https://www.facebook.com/FraktalMRadio/" target="_blank" rel="noopener">Seguir a Fraktal en Facebook</a>
                 </div>
             </div>
-            <div class="d-flex flex-column text-center mt-5" style="width: 80%;">
-                <h2 class="bandTitle">Historia</h>
-                    <br>
-                    <br>
-                    <p style="color: white; text-align: justify;">Bruja es una banda de Thrash Metal con influencias de
-                        grandes bandas del underground
-                        sudamericano, colombiano y europeo intentando crear un sonido primitivo.cdsvgdsbdbfd bf dsdf h
-                        fg g hf hfg hfg fh fghfgh fgh gfh fg sgh fg jkfgjk jkf g gfjkfg kjg kjh gjk jk jkgjk jk guikj
-                        fgiujkdfiujkkjhglkdjhkjdf hk kkjhbjgh f jhfjhgjhd dfhjjhfdbgud sdhgbjhfdbjhddfjhdfih gd bd fjhb
-                        dfg fdBruja es una banda de Thrash Metal con influencias de
-                        grandes bandas del underground
-                        sudamericano, colombiano y europeo intentando crear un sonido primitivo.cdsvgdsbdbfd bf dsdf h
-                        fg g hf hfg hfg fh fghfgh fgh gfh fg sgh fg jkfgjk jkf g gfjkfg kjg kjh gjk jk jkgjk jk guikj
-                        fgiujkdfiujkkjhglkdjhkjdf hk kkjhbjgh f jhfjhgjhd dfhjjhfdbgud sdhgbjhfdbjhddfjhdfih gd bd fjhb
-                        dfg fdBruja es una banda de Thrash Metal con influencias de
-                        grandes bandas del underground
-                        sudamericano, colombiano y europeo intentando crear un sonido primitivo.cdsvgdsbdbfd bf dsdf h
-                        fg g hf hfg hfg fh fghfgh fgh gfh fg sgh fg jkfgjk jkf g gfjkfg kjg kjh gjk jk jkgjk jk guikj
-                        fgiujkdfiujkkjhglkdjhkjdf hk kkjhbjgh f jhfjhgjhd dfhjjhfdbgud sdhgbjhfdbjhddfjhdfih gd bd fjhb
-                        dfg fdBruja es una banda de Thrash Metal con influencias de
-                        grandes bandas del underground
-                        sudamericano, colombiano y europeo intentando crear un sonido primitivo.cdsvgdsbdbfd bf dsdf h
-                        fg g hf hfg hfg fh fghfgh fgh gfh fg sgh fg jkfgjk jkf g gfjkfg kjg kjh gjk jk jkgjk jk guikj
-                        fgiujkdfiujkkjhglkdjhkjdf hk kkjhbjgh f jhfjhgjhd dfhjjhfdbgud sdhgbjhfdbjhddfjhdfih gd bd fjhb
-                        dfg fd</p>
+        </section>
+
+        <section class="notes" aria-labelledby="bases-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 class="section-head__title" id="bases-title">Bases</h2>
+                    <span class="section-head__rule" aria-hidden="true"></span>
+                    <p class="section-head__note">Para la próxima ronda</p>
+                </div>
+
+                <div class="notes__grid">
+                    <ol class="notes__list">
+                        <li>La información suministrada no será compartida a terceros y su único uso será exclusivo para el sorteo.</li>
+                        <li>Fraktal se reserva el derecho de admisión.</li>
+                        <li>Fraktal no se hace cargo de los costos de envío.</li>
+                        <li>El o los ganadores serán anunciados en la página y elegidos por medio de una plataforma online de sorteos, sin favoritismos.</li>
+                        <li>Si Fraktal no logra comunicarse con el ganador en un plazo de 48 horas, el premio se sorteará nuevamente con los mismos participantes, excluyendo a los ganadores.</li>
+                        <li>El o los ganadores no podrán participar en el sorteo de la semana siguiente, pero sí en los posteriores.</li>
+                        <li>No harán parte del sorteo las personas que se registren una hora antes o posterior al sorteo.</li>
+                        <li>Dar like a la página en Facebook.</li>
+                    </ol>
+
+                    <aside class="notes__aside">
+                        <h3>Aclaraciones</h3>
+                        <p>Fraktal no está asociado a ninguna organización o empresa para el beneficio de bandas determinadas. <strong>¡Sin rosca!</strong></p>
+                        <p>Los costos del material adquirido son asumidos por Fraktal y las donaciones.</p>
+                    </aside>
+                </div>
             </div>
-            -->
-        </div>
+        </section>
+    </main>
 
-        <!--*****************************************************Footer************************************************************************-->
-        <div class="d-flex flex-row justify-content-center align-items-center"
-            style="padding: 1%; color: white; background-color: rgba(0, 0, 0, 0.5);">
-            <h6>© 2020 Copyright FRAKTAL</h6>
-        </div>
+    {{> footer}}
+    {{> player}}
 
-    </div>
-
-    <!--<h4 class="mt-5" style="text-align: center; color: #D62121;">TÉRMINOS Y CONDICIONES</h4>
-                <p class="par">1. La información suministrada no será compartida a terceros y su único uso será
-                    exclusivo para el
-                    sorteo.<br>
-                    2. Fraktal se reserva el derecho de admisión.<br>
-                    3. Fraktal no se hace cargo de los costos de envío.<br>
-                    4. El/los ganador/es, serán anunciados por la página y elegidos por medio de una plataforma online
-                    de
-                    sorteos, sin favoritismos.<br>
-                    5. Si Fraktal no se logra comunicar con el ganador en un plazo de 48 horas, el premio se sorteará
-                    nuevamente con los mismos participantes, excluyendo ganadores.<br>
-                    6. El/los ganador/es no podrán participar en el sorteo de la semana siguiente, pero sí en los
-                    posteriores.<br>
-                    7. No harán parte del sorteo las personas que se registren una hora antes o posterior al sorteo.
-                    8.Darle like a la página en Facebook.<br>
-                </p>
-
-                <h5 style="color: #D62121;">ACLARACIONES</h5>
-                <p class="par">
-                    Fraktal no está asociado a ninguna organización o empresa para el beneficio de bandas determinadas.
-                    (¡SIN ROSCA!)
-                    Los costos del material adquirido, son asumidos por Fraktal y las donaciones.
-                </p>
-            </div>
-
-        </div>
-
-    </div>-->
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
-        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
-        integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
-        crossorigin="anonymous"></script>
+    <script src="/ui.js" defer></script>
+    <script src="/player.js" defer></script>
 </body>
 
 </html>
