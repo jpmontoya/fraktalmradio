@@ -4,9 +4,11 @@
     var audio = document.getElementById("player");
     if (!audio) return;
 
-    var NOW_URL = "/music/api/now";
+    var NOW_URL = "./music/api/now";
     var RETRY_DELAY = 2000;
     var ADVANCE_MARGIN = 1000;
+    var FETCH_TIMEOUT = 10000;
+    var LOAD_TIMEOUT = 15000;
 
     var toggles = Array.prototype.slice.call(document.querySelectorAll("[data-play]"));
     var labels = Array.prototype.slice.call(document.querySelectorAll("[data-live-label]"));
@@ -18,6 +20,7 @@
 
     var wantsPlay = false;
     var loading = false;
+    var hasError = false;
     var noTracks = false;
     var requestId = 0;
     var current = null;
@@ -28,6 +31,7 @@
     var ticker = null;
     var advanceTimer = null;
     var retryTimer = null;
+    var loadTimer = null;
 
     function clamp(value) {
         return Math.min(1, Math.max(0, value));
@@ -64,6 +68,8 @@
         var text = "En pausa";
         if (loading) {
             text = "Conectando…";
+        } else if (hasError && wantsPlay) {
+            text = "Reconectando…";
         } else if (wantsPlay) {
             text = "En vivo";
         } else if (noTracks) {
@@ -87,7 +93,7 @@
 
         if (current) {
             value = counterBase;
-            if (wantsPlay && !loading) {
+            if (wantsPlay && !loading && !hasError) {
                 value += (Date.now() - counterAt) / 1000;
             }
             if (isFinite(current.duration) && current.duration > 0) {
@@ -128,6 +134,30 @@
         }
     }
 
+    function clearLoadTimeout() {
+        if (loadTimer) {
+            window.clearTimeout(loadTimer);
+            loadTimer = null;
+        }
+    }
+
+    function startLoadWatchdog(token) {
+        clearLoadTimeout();
+        loadTimer = window.setTimeout(function () {
+            loadTimer = null;
+            if (token !== requestId || !wantsPlay) return;
+            requestId += 1;
+            cancelPending();
+            audio.pause();
+            loading = false;
+            hasError = true;
+            clearAdvance();
+            console.warn("[radio] La radio tardó demasiado en cargar; reintentando");
+            paintPlaying();
+            scheduleRetry();
+        }, LOAD_TIMEOUT);
+    }
+
     function cancelPending() {
         if (pendingCleanup) {
             var cleanup = pendingCleanup;
@@ -154,10 +184,41 @@
     }
 
     function fetchNow() {
-        return window.fetch(NOW_URL, { cache: "no-store" }).then(function (response) {
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            return response.json();
-        });
+        var controller =
+            typeof window.AbortController === "function" ? new window.AbortController() : null;
+        var timer = null;
+        var options = { cache: "no-store" };
+
+        if (controller) {
+            options.signal = controller.signal;
+            timer = window.setTimeout(function () {
+                controller.abort();
+            }, FETCH_TIMEOUT);
+        }
+
+        function clear() {
+            if (timer) {
+                window.clearTimeout(timer);
+                timer = null;
+            }
+        }
+
+        return window
+            .fetch(NOW_URL, options)
+            .then(function (response) {
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                return response.json();
+            })
+            .then(
+                function (data) {
+                    clear();
+                    return data;
+                },
+                function (error) {
+                    clear();
+                    throw error;
+                }
+            );
     }
 
     function normalizePosition(position, duration) {
@@ -186,13 +247,20 @@
             promise.catch(function (error) {
                 if (token !== requestId || !wantsPlay) return;
                 cancelPending();
+                clearLoadTimeout();
                 loading = false;
                 clearAdvance();
                 if (error && error.name === "NotAllowedError") {
                     wantsPlay = false;
+                    hasError = false;
                     paintPlaying();
                     return;
                 }
+                hasError = true;
+                console.warn(
+                    "[radio] No se pudo iniciar la reproducción:",
+                    error && error.message ? error.message : error
+                );
                 paintPlaying();
                 scheduleRetry();
             });
@@ -204,6 +272,7 @@
         cancelPending();
         clearAdvance();
         clearRetry();
+        clearLoadTimeout();
 
         var track = prefetched.track;
         var duration = Number(track.duration) || 0;
@@ -211,7 +280,9 @@
 
         current = { id: track.id, url: track.url, duration: duration };
         loading = true;
+        hasError = false;
         paintPlaying();
+        startLoadWatchdog(token);
 
         function seekLive() {
             if (token !== requestId || !wantsPlay) return;
@@ -293,18 +364,23 @@
 
         var token = ++requestId;
         cancelPending();
+        clearLoadTimeout();
         loading = true;
+        hasError = false;
         clearAdvance();
         clearRetry();
         paintPlaying();
+        startLoadWatchdog(token);
 
         fetchNow()
             .then(function (data) {
                 if (token !== requestId || !wantsPlay) return;
 
                 if (!data || !data.track || !data.track.url) {
+                    clearLoadTimeout();
                     noTracks = true;
                     loading = false;
+                    hasError = false;
                     wantsPlay = false;
                     current = null;
                     prefetched = null;
@@ -332,9 +408,15 @@
 
                 loadAndPlay(token, track.url, position, duration);
             })
-            .catch(function () {
+            .catch(function (error) {
                 if (token !== requestId || !wantsPlay) return;
+                clearLoadTimeout();
                 loading = false;
+                hasError = true;
+                console.warn(
+                    "[radio] No se pudo consultar la emisión:",
+                    error && error.message ? error.message : error
+                );
                 paintPlaying();
                 scheduleRetry();
             });
@@ -347,6 +429,7 @@
 
                 if (!data || !data.track || !data.track.url) {
                     noTracks = true;
+                    hasError = false;
                     prefetched = null;
                     audio.removeAttribute("src");
                     paintPlaying();
@@ -354,6 +437,7 @@
                 }
 
                 noTracks = false;
+                hasError = false;
                 var duration = Number(data.track.duration);
                 if (!isFinite(duration) || duration <= 0) duration = 0;
                 var position = normalizePosition(data.position, duration);
@@ -364,12 +448,18 @@
                 audio.load();
                 paintPlaying();
             })
-            .catch(function () {});
+            .catch(function (error) {
+                console.warn(
+                    "[radio] No se pudo consultar la emisión:",
+                    error && error.message ? error.message : error
+                );
+            });
     }
 
     function startPlayback() {
         if (wantsPlay) return;
         wantsPlay = true;
+        hasError = false;
         noTracks = false;
         clearRetry();
 
@@ -383,7 +473,7 @@
     function pausePlayback() {
         if (current) {
             var value = counterBase;
-            if (wantsPlay && !loading) {
+            if (wantsPlay && !loading && !hasError) {
                 value += (Date.now() - counterAt) / 1000;
             }
             if (isFinite(current.duration) && current.duration > 0) {
@@ -395,8 +485,10 @@
 
         wantsPlay = false;
         loading = false;
+        hasError = false;
         requestId += 1;
         cancelPending();
+        clearLoadTimeout();
         clearAdvance();
         clearRetry();
         stopTicker();
@@ -422,7 +514,9 @@
 
     audio.addEventListener("playing", function () {
         if (!wantsPlay) return;
+        clearLoadTimeout();
         loading = false;
+        hasError = false;
         paintPlaying();
         startTicker();
     });
@@ -430,17 +524,26 @@
     audio.addEventListener("ended", function () {
         if (!wantsPlay) return;
         cancelPending();
+        clearLoadTimeout();
         clearAdvance();
         loading = true;
+        hasError = false;
         paintPlaying();
         connect();
     });
 
     audio.addEventListener("error", function () {
         if (!wantsPlay) return;
+        requestId += 1;
+        clearLoadTimeout();
         cancelPending();
         loading = false;
+        hasError = true;
         clearAdvance();
+        console.warn(
+            "[radio] Error al cargar el audio:",
+            audio.error && audio.error.message ? audio.error.message : "desconocido"
+        );
         paintPlaying();
         scheduleRetry();
     });
