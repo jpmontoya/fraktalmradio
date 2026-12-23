@@ -38,171 +38,262 @@
                         </div>
 
                         <div class="deck__bay" aria-hidden="true">
-                            <svg class="deck__transport" viewBox="0 0 540 194" preserveAspectRatio="xMidYMid meet" focusable="false">
+                            <svg class="deck__transport" viewBox="0 0 540 130" preserveAspectRatio="xMidYMid meet" focusable="false">
                                 <defs>
+                                    <linearGradient id="deckFrame" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#454545"/>
+                                        <stop offset=".1" stop-color="#292929"/>
+                                        <stop offset=".5" stop-color="#171717"/>
+                                        <stop offset=".88" stop-color="#151515"/>
+                                        <stop offset="1" stop-color="#050505"/>
+                                    </linearGradient>
+                                    <linearGradient id="deckPanel" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#303030"/>
+                                        <stop offset=".2" stop-color="#202020"/>
+                                        <stop offset=".56" stop-color="#141414"/>
+                                        <stop offset=".86" stop-color="#0c0c0c"/>
+                                        <stop offset="1" stop-color="#080808"/>
+                                    </linearGradient>
                                     <radialGradient id="deckBayGlow" cx="50%" cy="0%" r="78%">
-                                        <stop offset="0" stop-color="#DCDCDC" stop-opacity=".15"/>
-                                        <stop offset=".5" stop-color="#9B9B9B" stop-opacity=".04"/>
+                                        <stop offset="0" stop-color="#dcdcdc" stop-opacity=".13"/>
+                                        <stop offset=".45" stop-color="#9b9b9b" stop-opacity=".04"/>
                                         <stop offset="1" stop-color="#000000" stop-opacity="0"/>
                                     </radialGradient>
-                                    <linearGradient id="deckLightHalo" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0" stop-color="#DEDEDE" stop-opacity="0"/>
-                                        <stop offset=".5" stop-color="#E8E8E8" stop-opacity=".26"/>
-                                        <stop offset="1" stop-color="#DEDEDE" stop-opacity="0"/>
-                                    </linearGradient>
+                                    <radialGradient id="deckLightHalo" cx="50%" cy="0%" r="72%">
+                                        <stop offset="0" stop-color="#f3f3f3" stop-opacity=".24"/>
+                                        <stop offset=".42" stop-color="#bdbdbd" stop-opacity=".075"/>
+                                        <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+                                    </radialGradient>
                                     <linearGradient id="deckLight" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0" stop-color="#F4F4F4" stop-opacity=".25"/>
-                                        <stop offset=".5" stop-color="#F8F8F8" stop-opacity="1"/>
-                                        <stop offset="1" stop-color="#F4F4F4" stop-opacity=".25"/>
+                                        <stop offset="0" stop-color="#f4f4f4" stop-opacity="0"/>
+                                        <stop offset=".5" stop-color="#fafafa" stop-opacity="1"/>
+                                        <stop offset="1" stop-color="#f4f4f4" stop-opacity="0"/>
                                     </linearGradient>
-                                    <radialGradient id="deckRecess" cx="50%" cy="42%" r="58%">
-                                        <stop offset="0" stop-color="#0c0c0c"/>
-                                        <stop offset=".76" stop-color="#0d0d0d"/>
-                                        <stop offset="1" stop-color="#040404"/>
+                                    <radialGradient id="deckWell" cx="50%" cy="40%" r="62%">
+                                        <stop offset="0" stop-color="#1f1f1f"/>
+                                        <stop offset=".62" stop-color="#0c0c0c"/>
+                                        <stop offset=".9" stop-color="#050505"/>
+                                        <stop offset="1" stop-color="#020202"/>
                                     </radialGradient>
                                     <radialGradient id="deckTapePack" cx="38%" cy="34%" r="72%">
-                                        <stop offset="0" stop-color="#515151"/>
-                                        <stop offset=".42" stop-color="#363636"/>
-                                        <stop offset=".78" stop-color="#262626"/>
-                                        <stop offset="1" stop-color="#151515"/>
+                                        <stop offset="0" stop-color="#6a6a6a"/>
+                                        <stop offset=".36" stop-color="#484848"/>
+                                        <stop offset=".72" stop-color="#2e2e2e"/>
+                                        <stop offset="1" stop-color="#171717"/>
                                     </radialGradient>
                                     <linearGradient id="deckFlange" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0" stop-color="#c1c1c1"/>
-                                        <stop offset=".16" stop-color="#8a8a8a"/>
-                                        <stop offset=".4" stop-color="#585858"/>
-                                        <stop offset=".58" stop-color="#989898"/>
-                                        <stop offset=".78" stop-color="#666666"/>
-                                        <stop offset="1" stop-color="#3d3d3d"/>
+                                        <stop offset="0" stop-color="#8c8c8c"/>
+                                        <stop offset=".2" stop-color="#4c4c4c"/>
+                                        <stop offset=".48" stop-color="#252525"/>
+                                        <stop offset=".72" stop-color="#343434"/>
+                                        <stop offset=".9" stop-color="#5e5e5e"/>
+                                        <stop offset="1" stop-color="#181818"/>
                                     </linearGradient>
-                                    <radialGradient id="deckHubSteel" cx="35%" cy="30%" r="75%">
-                                        <stop offset="0" stop-color="#cdcdcd"/>
-                                        <stop offset=".45" stop-color="#7c7c7c"/>
-                                        <stop offset="1" stop-color="#323232"/>
+                                    <radialGradient id="deckCollar" cx="34%" cy="28%" r="82%">
+                                        <stop offset="0" stop-color="#7c7c7c"/>
+                                        <stop offset=".36" stop-color="#424242"/>
+                                        <stop offset=".8" stop-color="#1c1c1c"/>
+                                        <stop offset="1" stop-color="#0b0b0b"/>
                                     </radialGradient>
-                                    <radialGradient id="deckHubIvory" cx="36%" cy="30%" r="78%">
-                                        <stop offset="0" stop-color="#eaeaea"/>
-                                        <stop offset=".55" stop-color="#cfcfcf"/>
-                                        <stop offset="1" stop-color="#959595"/>
+                                    <radialGradient id="deckHub" cx="34%" cy="28%" r="78%">
+                                        <stop offset="0" stop-color="#f0f0f0"/>
+                                        <stop offset=".5" stop-color="#c6c6c6"/>
+                                        <stop offset=".86" stop-color="#989898"/>
+                                        <stop offset="1" stop-color="#6a6a6a"/>
+                                    </radialGradient>
+                                    <radialGradient id="deckSpindle" cx="36%" cy="30%" r="76%">
+                                        <stop offset="0" stop-color="#bcbcbc"/>
+                                        <stop offset=".48" stop-color="#686868"/>
+                                        <stop offset="1" stop-color="#1e1e1e"/>
                                     </radialGradient>
                                     <radialGradient id="deckRoller" cx="35%" cy="30%" r="75%">
-                                        <stop offset="0" stop-color="#b1b1b1"/>
-                                        <stop offset=".55" stop-color="#595959"/>
-                                        <stop offset="1" stop-color="#222222"/>
+                                        <stop offset="0" stop-color="#b3b3b3"/>
+                                        <stop offset=".55" stop-color="#555555"/>
+                                        <stop offset="1" stop-color="#1b1b1b"/>
                                     </radialGradient>
-                                    <mask id="deckFlangeMask" maskUnits="userSpaceOnUse" x="-54" y="-54" width="108" height="108">
-                                        <circle cx="0" cy="0" r="52" fill="#fff"/>
-                                        <g fill="none" stroke="#000" stroke-width="20" stroke-linecap="round">
-                                            <path d="M 14.75 28.96 A 32.5 32.5 0 0 1 -14.75 28.96"/>
-                                            <path d="M -32.46 -1.70 A 32.5 32.5 0 0 1 -17.70 -27.26"/>
-                                            <path d="M 17.70 -27.26 A 32.5 32.5 0 0 1 32.46 -1.70"/>
-                                        </g>
-                                    </mask>
+                                    <linearGradient id="deckGuide" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#121212"/>
+                                        <stop offset=".38" stop-color="#606060"/>
+                                        <stop offset=".64" stop-color="#303030"/>
+                                        <stop offset="1" stop-color="#0b0b0b"/>
+                                    </linearGradient>
+                                    <radialGradient id="deckScrewHead" cx="34%" cy="30%" r="78%">
+                                        <stop offset="0" stop-color="#747474"/>
+                                        <stop offset=".42" stop-color="#383838"/>
+                                        <stop offset="1" stop-color="#0b0b0b"/>
+                                    </radialGradient>
+                                    <g id="deckInsetScrew">
+                                        <circle r="5" fill="#020202" fill-opacity=".88"/>
+                                        <circle r="4.2" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width=".5"/>
+                                        <circle r="3.65" fill="url(#deckScrewHead)" stroke="#000000" stroke-width=".55"/>
+                                        <path d="M -2.55 0 H 2.55 M 0 -2.55 V 2.55" fill="none" stroke="#020202" stroke-width="1.15" stroke-linecap="round"/>
+                                        <path d="M -2.3 -.35 H .6 M .4 -2.3 V -.35" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width=".45" stroke-linecap="round"/>
+                                        <circle cx="-1.1" cy="-1.2" r=".6" fill="#ffffff" opacity=".28"/>
+                                    </g>
                                 </defs>
 
-                                <rect width="540" height="194" fill="url(#deckBayGlow)"/>
+                                <rect width="540" height="130" rx="7" fill="url(#deckFrame)"/>
+                                <rect x="4.5" y="4.5" width="531" height="121" rx="4.5" fill="url(#deckPanel)" stroke="#020202" stroke-width="1.5"/>
+                                <rect x="5.2" y="5.2" width="529.6" height="119.6" rx="4" fill="url(#deckBayGlow)"/>
+                                <rect x="5.6" y="5.6" width="528.8" height="118.8" rx="3.8" fill="none" stroke="#ffffff" stroke-opacity=".065" stroke-width=".7"/>
 
-                                <rect class="deck__bayhalo" x="150" y="0" width="240" height="26" fill="url(#deckLightHalo)"/>
-                                <rect class="deck__baylight" x="210" y="8" width="120" height="2" rx="1" fill="url(#deckLight)"/>
+                                <rect class="deck__bayhalo" x="80" y="5" width="380" height="48" fill="url(#deckLightHalo)"/>
+                                <rect class="deck__baylight" x="164" y="8.6" width="212" height="2.4" rx="1.2" fill="url(#deckLight)"/>
 
-                                <ellipse cx="104" cy="87" rx="61" ry="59" fill="#000" opacity=".55"/>
-                                <ellipse cx="436" cy="87" rx="61" ry="59" fill="#000" opacity=".55"/>
-                                <circle cx="104" cy="82" r="56" fill="url(#deckRecess)" stroke="#151515" stroke-width="1.5"/>
-                                <circle cx="436" cy="82" r="56" fill="url(#deckRecess)" stroke="#151515" stroke-width="1.5"/>
+                                <g>
+                                    <circle cx="75" cy="62" r="53.5" fill="url(#deckWell)" stroke="#000000" stroke-width="1.8"/>
+                                    <circle cx="75" cy="62" r="52.4" fill="none" stroke="#ffffff" stroke-opacity=".075" stroke-width=".7"/>
+                                    <circle cx="75" cy="62" r="50.2" fill="#000000" opacity=".45"/>
+                                    <circle cx="465" cy="62" r="53.5" fill="url(#deckWell)" stroke="#000000" stroke-width="1.8"/>
+                                    <circle cx="465" cy="62" r="52.4" fill="none" stroke="#ffffff" stroke-opacity=".075" stroke-width=".7"/>
+                                    <circle cx="465" cy="62" r="50.2" fill="#000000" opacity=".45"/>
+                                </g>
 
                                 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M 126 107 C 136 121 146 136.5 164 141.5 L 376 143.5 C 394 136.5 404 121 414 107" stroke="#000" stroke-opacity=".65" stroke-width="5.4" transform="translate(0 1.4)"/>
-                                    <path d="M 126 107 C 136 121 146 136.5 164 141.5 L 376 143.5 C 394 136.5 404 121 414 107" stroke="#262626" stroke-width="3.6"/>
-                                    <path d="M 126 107 C 136 121 146 136.5 164 141.5 L 376 143.5 C 394 136.5 404 121 414 107" stroke="#959595" stroke-opacity=".4" stroke-width=".85" transform="translate(0 -.85)"/>
+                                    <path d="M 106 86 L 160 78 L 380 78 L 441.5 80.5" stroke="#000000" stroke-opacity=".62" stroke-width="4.6" transform="translate(0 1.2)"/>
+                                    <path d="M 106 86 L 160 78 L 380 78 L 441.5 80.5" stroke="#202020" stroke-width="2.7"/>
+                                    <path d="M 106 86 L 160 78 L 380 78 L 441.5 80.5" stroke="#a2a2a2" stroke-opacity=".42" stroke-width=".65" transform="translate(0 -.68)"/>
                                 </g>
 
                                 <g>
-                                    <circle cx="164" cy="141.5" r="6.4" fill="url(#deckRoller)" stroke="#0a0a0a" stroke-width="1.2"/>
-                                    <circle cx="164" cy="141.5" r="2.2" fill="#141414"/>
-                                    <circle cx="376" cy="143.5" r="6.4" fill="url(#deckRoller)" stroke="#0a0a0a" stroke-width="1.2"/>
-                                    <circle cx="376" cy="143.5" r="2.2" fill="#141414"/>
+                                    <g transform="translate(160 78)">
+                                        <rect x="-3.2" y="-10.2" width="6.4" height="12.8" rx="2.8" fill="#000000" opacity=".58" transform="translate(.5 1.1)"/>
+                                        <rect x="-2.9" y="-11" width="5.8" height="12.8" rx="2.5" fill="url(#deckGuide)" stroke="#060606" stroke-width=".75"/>
+                                        <path d="M -1.5 -9.1 V -.2" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width=".65" stroke-linecap="round"/>
+                                    </g>
+                                    <g transform="translate(380 78)">
+                                        <rect x="-3.2" y="-10.2" width="6.4" height="12.8" rx="2.8" fill="#000000" opacity=".58" transform="translate(.5 1.1)"/>
+                                        <rect x="-2.9" y="-11" width="5.8" height="12.8" rx="2.5" fill="url(#deckGuide)" stroke="#060606" stroke-width=".75"/>
+                                        <path d="M -1.5 -9.1 V -.2" fill="none" stroke="#ffffff" stroke-opacity=".24" stroke-width=".65" stroke-linecap="round"/>
+                                    </g>
                                 </g>
 
                                 <g class="deck__reel-rotor deck__reel-rotor--left">
-                                    <g transform="translate(104 82)">
-                                        <circle r="44.5" fill="#090909" opacity=".92"/>
-                                        <circle r="43.5" fill="url(#deckTapePack)"/>
-                                        <g fill="none" stroke="#080808">
-                                            <circle r="41.5" stroke-opacity=".38" stroke-width=".8"/>
-                                            <circle r="39" stroke-opacity=".24" stroke-width=".6"/>
-                                            <circle r="36.5" stroke-opacity=".38" stroke-width=".8"/>
-                                            <circle r="34" stroke-opacity=".24" stroke-width=".6"/>
-                                            <circle r="31.5" stroke-opacity=".38" stroke-width=".8"/>
-                                            <circle r="29" stroke-opacity=".24" stroke-width=".6"/>
-                                            <circle r="26.5" stroke-opacity=".38" stroke-width=".8"/>
-                                            <circle r="24.5" stroke-opacity=".24" stroke-width=".6"/>
+                                    <g transform="translate(75 62)">
+                                        <circle r="39" fill="url(#deckTapePack)"/>
+                                        <circle r="39" fill="none" stroke="#000000" stroke-opacity=".78" stroke-width="1.2"/>
+                                        <g fill="none" stroke="#000000" stroke-opacity=".5" stroke-width=".8">
+                                            <circle r="17.8"/><circle r="19.1"/><circle r="20.4"/><circle r="21.7"/><circle r="23"/><circle r="24.3"/><circle r="25.6"/><circle r="26.9"/><circle r="28.2"/><circle r="29.5"/><circle r="30.8"/><circle r="32.1"/><circle r="33.4"/><circle r="34.7"/><circle r="36"/><circle r="37.3"/><circle r="38.6"/>
                                         </g>
-                                        <g fill="none" stroke="#afafaf" stroke-opacity=".1" stroke-width=".5">
-                                            <circle r="40.2"/><circle r="35.2"/><circle r="30.2"/><circle r="25.5"/>
+                                        <g fill="none" stroke="#b0b0b0" stroke-opacity=".2" stroke-width=".45">
+                                            <circle r="18.45"/><circle r="19.75"/><circle r="21.05"/><circle r="22.35"/><circle r="23.65"/><circle r="24.95"/><circle r="26.25"/><circle r="27.55"/><circle r="28.85"/><circle r="30.15"/><circle r="31.45"/><circle r="32.75"/><circle r="34.05"/><circle r="35.35"/><circle r="36.65"/><circle r="37.95"/>
                                         </g>
-                                        <circle r="43.5" fill="none" stroke="#a1a1a1" stroke-opacity=".32" stroke-width=".7"/>
-                                        <g mask="url(#deckFlangeMask)">
-                                            <circle r="52" fill="url(#deckFlange)"/>
-                                            <circle r="51" fill="none" stroke="#eeeeee" stroke-opacity=".26" stroke-width=".8"/>
-                                            <circle r="43.5" fill="none" stroke="#0a0a0a" stroke-opacity=".55" stroke-width=".8"/>
-                                            <circle r="23" fill="none" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
-                                            <g fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".6">
-                                                <line x1="19.9" y1="11.5" x2="43.3" y2="25"/>
-                                                <line x1="-19.9" y1="11.5" x2="-43.3" y2="25"/>
-                                                <line x1="0" y1="-23" x2="0" y2="-50"/>
-                                            </g>
-                                            <g fill="#1e1e1e" stroke="#d3d3d3" stroke-opacity=".25" stroke-width=".5">
-                                                <circle cx="40.7" cy="23.5" r="1.5"/>
-                                                <circle cx="-40.7" cy="23.5" r="1.5"/>
-                                                <circle cx="0" cy="-47" r="1.5"/>
-                                            </g>
+                                        <path d="M -33.6 -19.4 A 38.8 38.8 0 0 1 19.4 -33.6" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width=".85" stroke-linecap="round"/>
+
+                                        <g fill="none" stroke="#000000" stroke-opacity=".58" stroke-width="8.3" stroke-linecap="round" transform="translate(.7 .9)">
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(60)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(120)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(180)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(240)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(300)"/>
                                         </g>
-                                        <path d="M -44.17 -25.5 A 51 51 0 0 1 25.5 -44.17" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" stroke-linecap="round"/>
-                                        <circle r="18" fill="url(#deckHubSteel)" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
-                                        <circle r="13.5" fill="url(#deckHubIvory)" stroke="#424242" stroke-opacity=".55" stroke-width=".7"/>
-                                        <circle r="4.8" fill="#181818"/>
-                                        <circle r="2.2" fill="#b3b3b3"/>
-                                        <rect x="8.4" y="-1" width="3.8" height="2" rx="1" fill="#424242" opacity=".85"/>
+                                        <g fill="none" stroke="#363636" stroke-width="6.8" stroke-linecap="round">
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(60)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(120)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(180)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(240)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(300)"/>
+                                        </g>
+                                        <g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width=".95" stroke-linecap="round" transform="translate(-.75 -.8)">
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(60)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(120)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(180)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(240)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(300)"/>
+                                        </g>
+
+                                        <circle r="44" fill="none" stroke="url(#deckFlange)" stroke-width="10"/>
+                                        <circle r="49" fill="none" stroke="#000000" stroke-opacity=".8" stroke-width="1"/>
+                                        <circle r="48.1" fill="none" stroke="#ffffff" stroke-opacity=".21" stroke-width=".7"/>
+                                        <circle r="46.4" fill="none" stroke="#000000" stroke-opacity=".3" stroke-width=".5"/>
+                                        <circle r="45.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width=".45"/>
+                                        <circle r="42" fill="none" stroke="#000000" stroke-opacity=".25" stroke-width=".5"/>
+                                        <circle r="40.1" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width=".55"/>
+                                        <circle r="39.2" fill="none" stroke="#000000" stroke-opacity=".88" stroke-width="1.2"/>
+
+                                        <g>
+                                            <circle r="16.6" fill="url(#deckCollar)" stroke="#070707" stroke-width="1"/>
+                                            <circle r="15.6" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width=".6"/>
+                                            <circle r="11.8" fill="url(#deckHub)" stroke="#1a1a1a" stroke-width=".8"/>
+                                            <circle r="10.9" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width=".45"/>
+                                            <circle r="9.2" fill="none" stroke="#5a5a5a" stroke-opacity=".3" stroke-width=".5"/>
+                                            <path d="M -8.4 -8.4 A 11.8 11.8 0 0 1 8.4 -8.4" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.1" stroke-linecap="round"/>
+                                            <circle r="5.1" fill="url(#deckSpindle)" stroke="#080808" stroke-width=".8"/>
+                                            <circle r="2.35" fill="#0b0b0b"/>
+                                            <circle r="1.3" fill="none" stroke="#ffffff" stroke-opacity=".2" stroke-width=".45"/>
+                                            <circle cx="-1.1" cy="-1.2" r=".65" fill="#ffffff" opacity=".32"/>
+                                        </g>
                                     </g>
                                 </g>
 
                                 <g class="deck__reel-rotor deck__reel-rotor--right">
-                                    <g transform="translate(436 82)">
-                                        <circle r="44.5" fill="#090909" opacity=".92"/>
-                                        <circle r="34.5" fill="url(#deckTapePack)"/>
-                                        <g fill="none" stroke="#080808">
-                                            <circle r="32" stroke-opacity=".38" stroke-width=".8"/>
-                                            <circle r="29.5" stroke-opacity=".24" stroke-width=".6"/>
-                                            <circle r="27" stroke-opacity=".38" stroke-width=".8"/>
-                                            <circle r="24.5" stroke-opacity=".24" stroke-width=".6"/>
+                                    <g transform="translate(465 62)">
+                                        <circle r="30" fill="url(#deckTapePack)"/>
+                                        <circle r="30" fill="none" stroke="#000000" stroke-opacity=".78" stroke-width="1.1"/>
+                                        <g fill="none" stroke="#000000" stroke-opacity=".5" stroke-width=".8">
+                                            <circle r="17.8"/><circle r="19.1"/><circle r="20.4"/><circle r="21.7"/><circle r="23"/><circle r="24.3"/><circle r="25.6"/><circle r="26.9"/><circle r="28.2"/><circle r="29.5"/>
                                         </g>
-                                        <g fill="none" stroke="#afafaf" stroke-opacity=".1" stroke-width=".5">
-                                            <circle r="30.8"/><circle r="26.2"/>
+                                        <g fill="none" stroke="#b0b0b0" stroke-opacity=".2" stroke-width=".45">
+                                            <circle r="18.45"/><circle r="19.75"/><circle r="21.05"/><circle r="22.35"/><circle r="23.65"/><circle r="24.95"/><circle r="26.25"/><circle r="27.55"/><circle r="28.85"/>
                                         </g>
-                                        <circle r="34.5" fill="none" stroke="#a1a1a1" stroke-opacity=".34" stroke-width=".7"/>
-                                        <g mask="url(#deckFlangeMask)">
-                                            <circle r="52" fill="url(#deckFlange)"/>
-                                            <circle r="51" fill="none" stroke="#eeeeee" stroke-opacity=".26" stroke-width=".8"/>
-                                            <circle r="43.5" fill="none" stroke="#0a0a0a" stroke-opacity=".55" stroke-width=".8"/>
-                                            <circle r="23" fill="none" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
-                                            <g fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".6">
-                                                <line x1="19.9" y1="11.5" x2="43.3" y2="25"/>
-                                                <line x1="-19.9" y1="11.5" x2="-43.3" y2="25"/>
-                                                <line x1="0" y1="-23" x2="0" y2="-50"/>
-                                            </g>
-                                            <g fill="#1e1e1e" stroke="#d3d3d3" stroke-opacity=".25" stroke-width=".5">
-                                                <circle cx="40.7" cy="23.5" r="1.5"/>
-                                                <circle cx="-40.7" cy="23.5" r="1.5"/>
-                                                <circle cx="0" cy="-47" r="1.5"/>
-                                            </g>
+                                        <path d="M -25.6 -14.8 A 29.8 29.8 0 0 1 14.8 -25.6" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width=".8" stroke-linecap="round"/>
+
+                                        <g fill="none" stroke="#000000" stroke-opacity=".58" stroke-width="8.3" stroke-linecap="round" transform="translate(.7 .9)">
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(60)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(120)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(180)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(240)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(300)"/>
                                         </g>
-                                        <path d="M -44.17 -25.5 A 51 51 0 0 1 25.5 -44.17" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" stroke-linecap="round"/>
-                                        <circle r="18" fill="url(#deckHubSteel)" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
-                                        <circle r="13.5" fill="url(#deckHubIvory)" stroke="#424242" stroke-opacity=".55" stroke-width=".7"/>
-                                        <circle r="4.8" fill="#181818"/>
-                                        <circle r="2.2" fill="#b3b3b3"/>
-                                        <rect x="8.4" y="-1" width="3.8" height="2" rx="1" fill="#424242" opacity=".85"/>
+                                        <g fill="none" stroke="#363636" stroke-width="6.8" stroke-linecap="round">
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(60)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(120)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(180)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(240)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(300)"/>
+                                        </g>
+                                        <g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width=".95" stroke-linecap="round" transform="translate(-.75 -.8)">
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(60)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(120)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(180)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(240)"/>
+                                            <path d="M 0 -15.5 Q 2.1 -28 6.2 -41.5" transform="rotate(300)"/>
+                                        </g>
+
+                                        <circle r="44" fill="none" stroke="url(#deckFlange)" stroke-width="10"/>
+                                        <circle r="49" fill="none" stroke="#000000" stroke-opacity=".8" stroke-width="1"/>
+                                        <circle r="48.1" fill="none" stroke="#ffffff" stroke-opacity=".21" stroke-width=".7"/>
+                                        <circle r="46.4" fill="none" stroke="#000000" stroke-opacity=".3" stroke-width=".5"/>
+                                        <circle r="45.5" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width=".45"/>
+                                        <circle r="42" fill="none" stroke="#000000" stroke-opacity=".25" stroke-width=".5"/>
+                                        <circle r="40.1" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width=".55"/>
+                                        <circle r="39.2" fill="none" stroke="#000000" stroke-opacity=".88" stroke-width="1.2"/>
+
+                                        <g>
+                                            <circle r="16.6" fill="url(#deckCollar)" stroke="#070707" stroke-width="1"/>
+                                            <circle r="15.6" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width=".6"/>
+                                            <circle r="11.8" fill="url(#deckHub)" stroke="#1a1a1a" stroke-width=".8"/>
+                                            <circle r="10.9" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width=".45"/>
+                                            <circle r="9.2" fill="none" stroke="#5a5a5a" stroke-opacity=".3" stroke-width=".5"/>
+                                            <path d="M -8.4 -8.4 A 11.8 11.8 0 0 1 8.4 -8.4" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.1" stroke-linecap="round"/>
+                                            <circle r="5.1" fill="url(#deckSpindle)" stroke="#080808" stroke-width=".8"/>
+                                            <circle r="2.35" fill="#0b0b0b"/>
+                                            <circle r="1.3" fill="none" stroke="#ffffff" stroke-opacity=".2" stroke-width=".45"/>
+                                            <circle cx="-1.1" cy="-1.2" r=".65" fill="#ffffff" opacity=".32"/>
+                                        </g>
                                     </g>
                                 </g>
+
+                                <use href="#deckInsetScrew" transform="translate(17 16) rotate(18)"/>
+                                <use href="#deckInsetScrew" transform="translate(523 16) rotate(-21)"/>
+                                <use href="#deckInsetScrew" transform="translate(17 114) rotate(33)"/>
+                                <use href="#deckInsetScrew" transform="translate(523 114) rotate(-12)"/>
                             </svg>
 
                             <span class="deck__reel-letter deck__reel-letter--a">A</span>
