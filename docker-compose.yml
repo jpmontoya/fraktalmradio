@@ -61,6 +61,7 @@ services:
       DATABASE_URL: postgres://fraktal_app:${MANAGERS_DB_PASSWORD:?set MANAGERS_DB_PASSWORD in .env}@postgres:5432/postgrest_fraktal
       BASE_PATH: ${BASE_PATH:-}
       MANAGERS_COOKIE_SECURE: ${MANAGERS_COOKIE_SECURE:-false}
+      MANAGER_ADMIN_PASSWORD: ${MANAGER_ADMIN_PASSWORD:?set MANAGER_ADMIN_PASSWORD in .env}
       MUSIC_MAX_UPLOAD_BYTES: ${MUSIC_MAX_UPLOAD_BYTES:-52428800}
     depends_on:
       postgres:

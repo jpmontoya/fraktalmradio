@@ -53,6 +53,7 @@
                 {{#if errors.roles}}<p class="mp-field__error" id="roles-error" role="alert">{{errors.roles}}</p>{{/if}}
             </fieldset>
 
+            {{#unless isNew}}
             <label class="mp-check mp-check--single">
                 <input type="checkbox" name="is_active" value="1" {{#if form.is_active}}checked{{/if}}>
                 <span>
@@ -61,20 +62,7 @@
                 </span>
             </label>
             {{#if errors.is_active}}<p class="mp-field__error">{{errors.is_active}}</p>{{/if}}
-
-            {{#if isNew}}
-            <div class="mp-field">
-                <label for="password">Contraseña temporal</label>
-                <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" aria-describedby="{{#if errors.password}}password-error{{/if}}">
-                {{#if errors.password}}<p class="mp-field__error" id="password-error">{{errors.password}}</p>{{/if}}
-            </div>
-
-            <div class="mp-field">
-                <label for="confirm_password">Confirmar contraseña temporal</label>
-                <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" aria-describedby="{{#if errors.confirm_password}}confirm-error{{/if}}">
-                {{#if errors.confirm_password}}<p class="mp-field__error" id="confirm-error">{{errors.confirm_password}}</p>{{/if}}
-            </div>
-            {{/if}}
+            {{/unless}}
 
             <div class="mp-actions">
                 <button class="mp-btn mp-btn--primary" type="submit">{{#if isNew}}Crear usuario{{else}}Guardar cambios{{/if}}</button>
@@ -86,17 +74,7 @@
         <form class="mp-form mp-panel mp-reset" method="post" action="{{basePath}}/managers/users/{{userId}}/password" novalidate>
             <input type="hidden" name="_csrf" value="{{csrfToken}}">
             <h2 class="mp-panel__title">Restablecer contraseña</h2>
-            <p class="mp-panel__text">Asigna una contraseña temporal. Se cerrarán todas las sesiones del usuario y deberá cambiarla al ingresar.</p>
-
-            <div class="mp-field">
-                <label for="reset_password">Nueva contraseña temporal</label>
-                <input id="reset_password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
-            </div>
-
-            <div class="mp-field">
-                <label for="reset_confirm">Confirmar contraseña temporal</label>
-                <input id="reset_confirm" name="confirm_password" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
-            </div>
+            <p class="mp-panel__text">Se asignará la contraseña temporal configurada en el servidor. Se cerrarán todas las sesiones del usuario y deberá cambiarla al ingresar.</p>
 
             <div class="mp-actions">
                 <button class="mp-btn mp-btn--danger" type="submit">Restablecer contraseña</button>

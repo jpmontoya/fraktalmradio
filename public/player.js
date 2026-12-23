@@ -13,6 +13,8 @@
     var toggles = Array.prototype.slice.call(document.querySelectorAll("[data-play]"));
     var labels = Array.prototype.slice.call(document.querySelectorAll("[data-live-label]"));
     var counters = Array.prototype.slice.call(document.querySelectorAll("[data-counter]"));
+    var deckBrand = document.querySelector(".deck__brand");
+    var deckModel = document.querySelector(".deck__model");
     var bars = Array.prototype.slice.call(document.querySelectorAll("[data-volume-level] i"));
     var upButtons = Array.prototype.slice.call(document.querySelectorAll("[data-volume-up]"));
     var downButtons = Array.prototype.slice.call(document.querySelectorAll("[data-volume-down]"));
@@ -79,6 +81,14 @@
         labels.forEach(function (label) {
             label.textContent = text;
         });
+    }
+
+    function paintTrackInfo(track) {
+        var artist = track && typeof track.artist === "string" ? track.artist.trim() : "";
+        var title = track && typeof track.title === "string" ? track.title.trim() : "";
+
+        if (deckBrand) deckBrand.textContent = artist || "Fraktal";
+        if (deckModel) deckModel.textContent = title || "Cabina de cinta";
     }
 
     function formatCounter(seconds) {
@@ -384,6 +394,7 @@
                     wantsPlay = false;
                     current = null;
                     prefetched = null;
+                    paintTrackInfo(null);
                     stopTicker();
                     clearAdvance();
                     audio.pause();
@@ -400,6 +411,7 @@
                 if (!isFinite(duration) || duration <= 0) duration = 0;
                 var position = normalizePosition(data.position, duration);
 
+                paintTrackInfo(track);
                 current = { id: track.id, url: track.url, duration: duration };
                 prefetched = { track: track, position: position, at: Date.now() };
                 counterBase = position;
@@ -431,6 +443,7 @@
                     noTracks = true;
                     hasError = false;
                     prefetched = null;
+                    paintTrackInfo(null);
                     audio.removeAttribute("src");
                     paintPlaying();
                     return;
@@ -442,6 +455,7 @@
                 if (!isFinite(duration) || duration <= 0) duration = 0;
                 var position = normalizePosition(data.position, duration);
 
+                paintTrackInfo(data.track);
                 prefetched = { track: data.track, position: position, at: Date.now() };
                 audio.preload = "metadata";
                 audio.src = data.track.url;

@@ -643,6 +643,7 @@ main { min-height: 60vh; }
   line-height: 1;
   letter-spacing: .26em;
   margin-right: -.26em;
+  margin-bottom: .26em;
   text-transform: uppercase;
   color: rgba(225, 225, 225, .6);
   text-shadow: 0 1px 0 rgba(0, 0, 0, .85);
@@ -654,6 +655,7 @@ main { min-height: 60vh; }
   line-height: 1.1;
   letter-spacing: .17em;
   margin-right: -.17em;
+  margin-bottom: .26em;
   text-transform: uppercase;
   color: rgba(219, 219, 219, .31);
 }

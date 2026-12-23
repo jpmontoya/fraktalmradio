@@ -441,14 +441,16 @@ router.get("/users/new", auth.requireAdmin, asyncRoute(async function (req, res)
 router.post("/users", auth.requireAdmin, auth.verifyCsrf, asyncRoute(async function (req, res) {
     const roles = await loadRoles();
     const parsed = validateUserPayload(req.body, roles);
-    const password = String((req.body && req.body.password) || "");
-    const confirmation = String((req.body && req.body.confirm_password) || "");
+    parsed.values.is_active = true;
 
-    const policyError = auth.passwordProblem(password);
-    if (policyError) {
-        parsed.errors.password = policyError;
-    } else if (password !== confirmation) {
-        parsed.errors.confirm_password = "Las contraseñas no coinciden.";
+    const tempPassword = auth.tempPassword();
+    if (!tempPassword) {
+        return renderError(
+            res,
+            500,
+            "Configuración incompleta",
+            "No está definida la contraseña temporal en el servidor."
+        );
     }
 
     if (Object.keys(parsed.errors).length > 0) {
@@ -462,7 +464,7 @@ router.post("/users", auth.requireAdmin, auth.verifyCsrf, asyncRoute(async funct
         });
     }
 
-    const passwordHash = await auth.hashPassword(password);
+    const passwordHash = await auth.hashPassword(tempPassword);
 
     try {
         await db.withTransaction(async function (client) {
@@ -712,18 +714,17 @@ router.post("/users/:id/password", auth.requireAdmin, auth.verifyCsrf, asyncRout
         );
     }
 
-    const password = String((req.body && req.body.password) || "");
-    const confirmation = String((req.body && req.body.confirm_password) || "");
-    const policyError = auth.passwordProblem(password);
-
-    if (policyError) {
-        return renderError(res, 422, "Contraseña no válida", policyError);
+    const tempPassword = auth.tempPassword();
+    if (!tempPassword) {
+        return renderError(
+            res,
+            500,
+            "Configuración incompleta",
+            "No está definida la contraseña temporal en el servidor."
+        );
     }
-    if (password !== confirmation) {
-        return renderError(res, 422, "Contraseña no válida", "Las contraseñas no coinciden.");
-    }
 
-    const passwordHash = await auth.hashPassword(password);
+    const passwordHash = await auth.hashPassword(tempPassword);
 
     await db.withTransaction(async function (client) {
         await client.query(
