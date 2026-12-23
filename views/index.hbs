@@ -21,37 +21,230 @@
                     <p class="hero__lede">Radio online 24 horas para la escena metalera colombiana. Bandas locales, entrevistas y la cinta corriendo sin parar.</p>
 
                     <div class="deck" role="group" aria-label="Reproductor de radio en vivo">
-                        <div class="deck__top">
-                            <span class="deck__lamp" aria-hidden="true"></span>
-                            <span class="deck__status" data-live-label>En pausa</span>
-                            <span class="deck__counter" data-counter aria-hidden="true">00:00</span>
+                        <span class="deck__screw deck__screw--tl" aria-hidden="true"></span>
+                        <span class="deck__screw deck__screw--tr" aria-hidden="true"></span>
+                        <span class="deck__screw deck__screw--bl" aria-hidden="true"></span>
+                        <span class="deck__screw deck__screw--br" aria-hidden="true"></span>
+
+                        <div class="deck__head">
+                            <div class="deck__live">
+                                <span class="deck__lamp" aria-hidden="true"></span>
+                                <span class="deck__status" data-live-label>En pausa</span>
+                            </div>
+                            <div class="deck__time">
+                                <span class="deck__legend">Tiempo</span>
+                                <span class="deck__counter" data-counter aria-hidden="true">00:00</span>
+                            </div>
                         </div>
 
-                        <div class="deck__window" aria-hidden="true">
-                            <span class="reel"></span>
-                            <span class="reel"></span>
+                        <div class="deck__bay" aria-hidden="true">
+                            <svg class="deck__transport" viewBox="0 0 540 194" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                <defs>
+                                    <radialGradient id="deckBayGlow" cx="50%" cy="0%" r="78%">
+                                        <stop offset="0" stop-color="#DCDCDC" stop-opacity=".15"/>
+                                        <stop offset=".5" stop-color="#9B9B9B" stop-opacity=".04"/>
+                                        <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="deckLightHalo" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#DEDEDE" stop-opacity="0"/>
+                                        <stop offset=".5" stop-color="#E8E8E8" stop-opacity=".26"/>
+                                        <stop offset="1" stop-color="#DEDEDE" stop-opacity="0"/>
+                                    </linearGradient>
+                                    <linearGradient id="deckLight" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0" stop-color="#F4F4F4" stop-opacity=".25"/>
+                                        <stop offset=".5" stop-color="#F8F8F8" stop-opacity="1"/>
+                                        <stop offset="1" stop-color="#F4F4F4" stop-opacity=".25"/>
+                                    </linearGradient>
+                                    <radialGradient id="deckRecess" cx="50%" cy="42%" r="58%">
+                                        <stop offset="0" stop-color="#0c0c0c"/>
+                                        <stop offset=".76" stop-color="#0d0d0d"/>
+                                        <stop offset="1" stop-color="#040404"/>
+                                    </radialGradient>
+                                    <radialGradient id="deckTapePack" cx="38%" cy="34%" r="72%">
+                                        <stop offset="0" stop-color="#515151"/>
+                                        <stop offset=".42" stop-color="#363636"/>
+                                        <stop offset=".78" stop-color="#262626"/>
+                                        <stop offset="1" stop-color="#151515"/>
+                                    </radialGradient>
+                                    <linearGradient id="deckFlange" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0" stop-color="#c1c1c1"/>
+                                        <stop offset=".16" stop-color="#8a8a8a"/>
+                                        <stop offset=".4" stop-color="#585858"/>
+                                        <stop offset=".58" stop-color="#989898"/>
+                                        <stop offset=".78" stop-color="#666666"/>
+                                        <stop offset="1" stop-color="#3d3d3d"/>
+                                    </linearGradient>
+                                    <radialGradient id="deckHubSteel" cx="35%" cy="30%" r="75%">
+                                        <stop offset="0" stop-color="#cdcdcd"/>
+                                        <stop offset=".45" stop-color="#7c7c7c"/>
+                                        <stop offset="1" stop-color="#323232"/>
+                                    </radialGradient>
+                                    <radialGradient id="deckHubIvory" cx="36%" cy="30%" r="78%">
+                                        <stop offset="0" stop-color="#eaeaea"/>
+                                        <stop offset=".55" stop-color="#cfcfcf"/>
+                                        <stop offset="1" stop-color="#959595"/>
+                                    </radialGradient>
+                                    <radialGradient id="deckRoller" cx="35%" cy="30%" r="75%">
+                                        <stop offset="0" stop-color="#b1b1b1"/>
+                                        <stop offset=".55" stop-color="#595959"/>
+                                        <stop offset="1" stop-color="#222222"/>
+                                    </radialGradient>
+                                    <mask id="deckFlangeMask" maskUnits="userSpaceOnUse" x="-54" y="-54" width="108" height="108">
+                                        <circle cx="0" cy="0" r="52" fill="#fff"/>
+                                        <g fill="none" stroke="#000" stroke-width="20" stroke-linecap="round">
+                                            <path d="M 14.75 28.96 A 32.5 32.5 0 0 1 -14.75 28.96"/>
+                                            <path d="M -32.46 -1.70 A 32.5 32.5 0 0 1 -17.70 -27.26"/>
+                                            <path d="M 17.70 -27.26 A 32.5 32.5 0 0 1 32.46 -1.70"/>
+                                        </g>
+                                    </mask>
+                                </defs>
+
+                                <rect width="540" height="194" fill="url(#deckBayGlow)"/>
+
+                                <rect class="deck__bayhalo" x="150" y="0" width="240" height="26" fill="url(#deckLightHalo)"/>
+                                <rect class="deck__baylight" x="210" y="8" width="120" height="2" rx="1" fill="url(#deckLight)"/>
+
+                                <ellipse cx="104" cy="87" rx="61" ry="59" fill="#000" opacity=".55"/>
+                                <ellipse cx="436" cy="87" rx="61" ry="59" fill="#000" opacity=".55"/>
+                                <circle cx="104" cy="82" r="56" fill="url(#deckRecess)" stroke="#151515" stroke-width="1.5"/>
+                                <circle cx="436" cy="82" r="56" fill="url(#deckRecess)" stroke="#151515" stroke-width="1.5"/>
+
+                                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M 126 107 C 136 121 146 136.5 164 141.5 L 376 143.5 C 394 136.5 404 121 414 107" stroke="#000" stroke-opacity=".65" stroke-width="5.4" transform="translate(0 1.4)"/>
+                                    <path d="M 126 107 C 136 121 146 136.5 164 141.5 L 376 143.5 C 394 136.5 404 121 414 107" stroke="#262626" stroke-width="3.6"/>
+                                    <path d="M 126 107 C 136 121 146 136.5 164 141.5 L 376 143.5 C 394 136.5 404 121 414 107" stroke="#959595" stroke-opacity=".4" stroke-width=".85" transform="translate(0 -.85)"/>
+                                </g>
+
+                                <g>
+                                    <circle cx="164" cy="141.5" r="6.4" fill="url(#deckRoller)" stroke="#0a0a0a" stroke-width="1.2"/>
+                                    <circle cx="164" cy="141.5" r="2.2" fill="#141414"/>
+                                    <circle cx="376" cy="143.5" r="6.4" fill="url(#deckRoller)" stroke="#0a0a0a" stroke-width="1.2"/>
+                                    <circle cx="376" cy="143.5" r="2.2" fill="#141414"/>
+                                </g>
+
+                                <g class="deck__reel-rotor deck__reel-rotor--left">
+                                    <g transform="translate(104 82)">
+                                        <circle r="44.5" fill="#090909" opacity=".92"/>
+                                        <circle r="43.5" fill="url(#deckTapePack)"/>
+                                        <g fill="none" stroke="#080808">
+                                            <circle r="41.5" stroke-opacity=".38" stroke-width=".8"/>
+                                            <circle r="39" stroke-opacity=".24" stroke-width=".6"/>
+                                            <circle r="36.5" stroke-opacity=".38" stroke-width=".8"/>
+                                            <circle r="34" stroke-opacity=".24" stroke-width=".6"/>
+                                            <circle r="31.5" stroke-opacity=".38" stroke-width=".8"/>
+                                            <circle r="29" stroke-opacity=".24" stroke-width=".6"/>
+                                            <circle r="26.5" stroke-opacity=".38" stroke-width=".8"/>
+                                            <circle r="24.5" stroke-opacity=".24" stroke-width=".6"/>
+                                        </g>
+                                        <g fill="none" stroke="#afafaf" stroke-opacity=".1" stroke-width=".5">
+                                            <circle r="40.2"/><circle r="35.2"/><circle r="30.2"/><circle r="25.5"/>
+                                        </g>
+                                        <circle r="43.5" fill="none" stroke="#a1a1a1" stroke-opacity=".32" stroke-width=".7"/>
+                                        <g mask="url(#deckFlangeMask)">
+                                            <circle r="52" fill="url(#deckFlange)"/>
+                                            <circle r="51" fill="none" stroke="#eeeeee" stroke-opacity=".26" stroke-width=".8"/>
+                                            <circle r="43.5" fill="none" stroke="#0a0a0a" stroke-opacity=".55" stroke-width=".8"/>
+                                            <circle r="23" fill="none" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
+                                            <g fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".6">
+                                                <line x1="19.9" y1="11.5" x2="43.3" y2="25"/>
+                                                <line x1="-19.9" y1="11.5" x2="-43.3" y2="25"/>
+                                                <line x1="0" y1="-23" x2="0" y2="-50"/>
+                                            </g>
+                                            <g fill="#1e1e1e" stroke="#d3d3d3" stroke-opacity=".25" stroke-width=".5">
+                                                <circle cx="40.7" cy="23.5" r="1.5"/>
+                                                <circle cx="-40.7" cy="23.5" r="1.5"/>
+                                                <circle cx="0" cy="-47" r="1.5"/>
+                                            </g>
+                                        </g>
+                                        <path d="M -44.17 -25.5 A 51 51 0 0 1 25.5 -44.17" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" stroke-linecap="round"/>
+                                        <circle r="18" fill="url(#deckHubSteel)" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
+                                        <circle r="13.5" fill="url(#deckHubIvory)" stroke="#424242" stroke-opacity=".55" stroke-width=".7"/>
+                                        <circle r="4.8" fill="#181818"/>
+                                        <circle r="2.2" fill="#b3b3b3"/>
+                                        <rect x="8.4" y="-1" width="3.8" height="2" rx="1" fill="#424242" opacity=".85"/>
+                                    </g>
+                                </g>
+
+                                <g class="deck__reel-rotor deck__reel-rotor--right">
+                                    <g transform="translate(436 82)">
+                                        <circle r="44.5" fill="#090909" opacity=".92"/>
+                                        <circle r="34.5" fill="url(#deckTapePack)"/>
+                                        <g fill="none" stroke="#080808">
+                                            <circle r="32" stroke-opacity=".38" stroke-width=".8"/>
+                                            <circle r="29.5" stroke-opacity=".24" stroke-width=".6"/>
+                                            <circle r="27" stroke-opacity=".38" stroke-width=".8"/>
+                                            <circle r="24.5" stroke-opacity=".24" stroke-width=".6"/>
+                                        </g>
+                                        <g fill="none" stroke="#afafaf" stroke-opacity=".1" stroke-width=".5">
+                                            <circle r="30.8"/><circle r="26.2"/>
+                                        </g>
+                                        <circle r="34.5" fill="none" stroke="#a1a1a1" stroke-opacity=".34" stroke-width=".7"/>
+                                        <g mask="url(#deckFlangeMask)">
+                                            <circle r="52" fill="url(#deckFlange)"/>
+                                            <circle r="51" fill="none" stroke="#eeeeee" stroke-opacity=".26" stroke-width=".8"/>
+                                            <circle r="43.5" fill="none" stroke="#0a0a0a" stroke-opacity=".55" stroke-width=".8"/>
+                                            <circle r="23" fill="none" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
+                                            <g fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".6">
+                                                <line x1="19.9" y1="11.5" x2="43.3" y2="25"/>
+                                                <line x1="-19.9" y1="11.5" x2="-43.3" y2="25"/>
+                                                <line x1="0" y1="-23" x2="0" y2="-50"/>
+                                            </g>
+                                            <g fill="#1e1e1e" stroke="#d3d3d3" stroke-opacity=".25" stroke-width=".5">
+                                                <circle cx="40.7" cy="23.5" r="1.5"/>
+                                                <circle cx="-40.7" cy="23.5" r="1.5"/>
+                                                <circle cx="0" cy="-47" r="1.5"/>
+                                            </g>
+                                        </g>
+                                        <path d="M -44.17 -25.5 A 51 51 0 0 1 25.5 -44.17" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1" stroke-linecap="round"/>
+                                        <circle r="18" fill="url(#deckHubSteel)" stroke="#0a0a0a" stroke-opacity=".6" stroke-width="1"/>
+                                        <circle r="13.5" fill="url(#deckHubIvory)" stroke="#424242" stroke-opacity=".55" stroke-width=".7"/>
+                                        <circle r="4.8" fill="#181818"/>
+                                        <circle r="2.2" fill="#b3b3b3"/>
+                                        <rect x="8.4" y="-1" width="3.8" height="2" rx="1" fill="#424242" opacity=".85"/>
+                                    </g>
+                                </g>
+                            </svg>
+
+                            <span class="deck__reel-letter deck__reel-letter--a">A</span>
+                            <span class="deck__reel-letter deck__reel-letter--b">B</span>
+                            <div class="deck__etch">
+                                <span class="deck__brand">Fraktal</span>
+                                <span class="deck__model">Cabina de cinta</span>
+                            </div>
                         </div>
 
-                        <div class="deck__vu" aria-hidden="true">
-                            <span></span><span></span><span></span><span></span>
-                            <span></span><span></span><span></span><span></span>
-                            <span></span><span></span><span></span><span></span>
-                            <span></span><span></span><span></span><span></span>
+                        <div class="deck__meter" aria-hidden="true">
+                            <div class="deck__scale">
+                                <span>-30</span><span>-18</span><span>-12</span><span>-6</span><span>0 dB</span>
+                            </div>
+                            <div class="deck__vu">
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                            </div>
                         </div>
 
-                        <div class="deck__transport">
-                            <button class="key" type="button" data-volume-down aria-label="Bajar volumen">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z"/></svg>
-                            </button>
-                            <button class="key key--play play-toggle" type="button" data-play aria-pressed="false" aria-label="Reproducir la radio en vivo">
-                                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"/></svg>
-                                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-                            </button>
-                            <button class="key" type="button" data-volume-up aria-label="Subir volumen">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
-                            </button>
-                            <div class="deck__volume" data-volume-level aria-hidden="true">
-                                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        <div class="deck__controls">
+                            <div class="deck__keys">
+                                <button class="deck__key" type="button" data-volume-down aria-label="Bajar volumen">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z"/></svg>
+                                </button>
+                                <button class="deck__key deck__key--play play-toggle" type="button" data-play aria-pressed="false" aria-label="Reproducir la radio en vivo">
+                                    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12z"/></svg>
+                                    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                                </button>
+                                <button class="deck__key" type="button" data-volume-up aria-label="Subir volumen">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+                                </button>
+                            </div>
+                            <div class="deck__level">
+                                <div class="deck__volume" data-volume-level aria-hidden="true">
+                                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                                </div>
+                                <span class="deck__legend">Volumen</span>
                             </div>
                         </div>
                     </div>
