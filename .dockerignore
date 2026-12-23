@@ -1,6 +1,8 @@
 node_modules
 .git
 music
+db
+.env
 .gitignore
 Dockerfile
 docker-compose.yml

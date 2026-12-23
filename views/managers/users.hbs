@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title="Usuarios"}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{> managers_nav}}
+
+    <main class="mp-main" id="contenido">
+        <header class="mp-page-head mp-page-head--row">
+            <div>
+                <p class="mp-eyebrow">Administración</p>
+                <h1 class="mp-title">Usuarios</h1>
+                <p class="mp-lede">Cuentas con acceso al panel interno y sus roles asignados.</p>
+            </div>
+            <a class="mp-btn mp-btn--primary" href="/managers/users/new">Nuevo usuario</a>
+        </header>
+
+        {{#if notice}}<p class="mp-alert mp-alert--ok" role="status">{{notice}}</p>{{/if}}
+
+        <section class="mp-panel mp-panel--flush" aria-label="Listado de usuarios">
+            <div class="mp-table-wrap">
+                <table class="mp-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Roles</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Último ingreso</th>
+                            <th scope="col"><span class="mp-sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each users}}
+                        <tr>
+                            <td data-label="Usuario">
+                                <span class="mp-user__name">{{name}}</span>
+                                <span class="mp-user__email">{{email}}</span>
+                            </td>
+                            <td data-label="Roles">
+                                <span class="mp-badges">
+                                    {{#each roles}}
+                                    <span class="mp-badge {{#if (is slug "admin")}}mp-badge--admin{{/if}}">{{name}}</span>
+                                    {{/each}}
+                                </span>
+                            </td>
+                            <td data-label="Estado">
+                                {{#if is_active}}
+                                <span class="mp-status mp-status--on">Activo</span>
+                                {{else}}
+                                <span class="mp-status mp-status--off">Inactivo</span>
+                                {{/if}}
+                                {{#if must_change_password}}<span class="mp-status mp-status--pending">Cambio pendiente</span>{{/if}}
+                            </td>
+                            <td data-label="Último ingreso">{{last_login_text}}</td>
+                            <td data-label="Acciones">
+                                <div class="mp-row-actions">
+                                    <a class="mp-btn mp-btn--small mp-btn--secondary" href="/managers/users/{{id}}/edit">Editar</a>
+                                    <form method="post" action="/managers/users/{{id}}/status">
+                                        <input type="hidden" name="_csrf" value="{{@root.csrfToken}}">
+                                        {{#if is_active}}
+                                        <input type="hidden" name="is_active" value="0">
+                                        <button class="mp-btn mp-btn--small mp-btn--ghost" type="submit">Desactivar</button>
+                                        {{else}}
+                                        <input type="hidden" name="is_active" value="1">
+                                        <button class="mp-btn mp-btn--small mp-btn--ghost" type="submit">Activar</button>
+                                        {{/if}}
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="mp-hint">Para restablecer una contraseña, edita el usuario y asigna una contraseña temporal.</p>
+    </main>
+</body>
+
+</html>

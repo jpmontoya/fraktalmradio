@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title=title}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{#if manager}}{{> managers_nav}}{{/if}}
+
+    <main class="mp-main mp-main--narrow" id="contenido">
+        <section class="mp-panel mp-error" aria-labelledby="error-title">
+            <p class="mp-eyebrow">Error {{status}}</p>
+            <h1 class="mp-title" id="error-title">{{title}}</h1>
+            <p class="mp-lede">{{message}}</p>
+            <div class="mp-actions">
+                <a class="mp-btn mp-btn--primary" href="/managers">{{#if manager}}Volver al panel{{else}}Ir al acceso{{/if}}</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

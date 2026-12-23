@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title=title}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{> managers_nav}}
+
+    <main class="mp-main mp-main--narrow" id="contenido">
+        <header class="mp-page-head">
+            <p class="mp-eyebrow">Administración</p>
+            <h1 class="mp-title">{{title}}</h1>
+            <p class="mp-lede">
+                {{#if isNew}}
+                Crea una cuenta de acceso al panel. La persona deberá cambiar la contraseña en su primer ingreso.
+                {{else}}
+                Actualiza los datos, roles y estado de la cuenta.
+                {{/if}}
+            </p>
+        </header>
+
+        <form class="mp-form mp-panel" method="post" action="{{#if isNew}}/managers/users{{else}}/managers/users/{{userId}}{{/if}}" novalidate>
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+
+            <div class="mp-field">
+                <label for="name">Nombre</label>
+                <input id="name" name="name" type="text" value="{{form.name}}" autocomplete="off" required minlength="2" maxlength="120" aria-describedby="{{#if errors.name}}name-error{{/if}}">
+                {{#if errors.name}}<p class="mp-field__error" id="name-error">{{errors.name}}</p>{{/if}}
+            </div>
+
+            <div class="mp-field">
+                <label for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" value="{{form.email}}" autocomplete="off" required maxlength="254" aria-describedby="{{#if errors.email}}email-error{{/if}}">
+                {{#if errors.email}}<p class="mp-field__error" id="email-error">{{errors.email}}</p>{{/if}}
+            </div>
+
+            <fieldset class="mp-fieldset">
+                <legend>Roles</legend>
+                <div class="mp-checks">
+                    {{#each roles}}
+                    <label class="mp-check">
+                        <input type="checkbox" name="roles" value="{{id}}" {{#if selected}}checked{{/if}}>
+                        <span>
+                            <strong>{{name}}</strong>
+                            <span class="mp-check__text">{{description}}</span>
+                        </span>
+                    </label>
+                    {{/each}}
+                </div>
+                {{#if errors.roles}}<p class="mp-field__error" id="roles-error" role="alert">{{errors.roles}}</p>{{/if}}
+            </fieldset>
+
+            <label class="mp-check mp-check--single">
+                <input type="checkbox" name="is_active" value="1" {{#if form.is_active}}checked{{/if}}>
+                <span>
+                    <strong>Cuenta activa</strong>
+                    <span class="mp-check__text">Si se desactiva, la persona no podrá ingresar al panel.</span>
+                </span>
+            </label>
+            {{#if errors.is_active}}<p class="mp-field__error">{{errors.is_active}}</p>{{/if}}
+
+            {{#if isNew}}
+            <div class="mp-field">
+                <label for="password">Contraseña temporal</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" aria-describedby="{{#if errors.password}}password-error{{/if}}">
+                {{#if errors.password}}<p class="mp-field__error" id="password-error">{{errors.password}}</p>{{/if}}
+            </div>
+
+            <div class="mp-field">
+                <label for="confirm_password">Confirmar contraseña temporal</label>
+                <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" aria-describedby="{{#if errors.confirm_password}}confirm-error{{/if}}">
+                {{#if errors.confirm_password}}<p class="mp-field__error" id="confirm-error">{{errors.confirm_password}}</p>{{/if}}
+            </div>
+            {{/if}}
+
+            <div class="mp-actions">
+                <button class="mp-btn mp-btn--primary" type="submit">{{#if isNew}}Crear usuario{{else}}Guardar cambios{{/if}}</button>
+                <a class="mp-btn mp-btn--ghost" href="/managers/users">Cancelar</a>
+            </div>
+        </form>
+
+        {{#unless isNew}}
+        <form class="mp-form mp-panel mp-reset" method="post" action="/managers/users/{{userId}}/password" novalidate>
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+            <h2 class="mp-panel__title">Restablecer contraseña</h2>
+            <p class="mp-panel__text">Asigna una contraseña temporal. Se cerrarán todas las sesiones del usuario y deberá cambiarla al ingresar.</p>
+
+            <div class="mp-field">
+                <label for="reset_password">Nueva contraseña temporal</label>
+                <input id="reset_password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
+            </div>
+
+            <div class="mp-field">
+                <label for="reset_confirm">Confirmar contraseña temporal</label>
+                <input id="reset_confirm" name="confirm_password" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
+            </div>
+
+            <div class="mp-actions">
+                <button class="mp-btn mp-btn--danger" type="submit">Restablecer contraseña</button>
+            </div>
+        </form>
+        {{/unless}}
+    </main>
+</body>
+
+</html>

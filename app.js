@@ -1,9 +1,12 @@
 const express = require("express");
 const path = require("path");
 const hbs = require("hbs");
+const cookieParser = require("cookie-parser");
 const broadcast = require("./lib/music/broadcast");
 
 const app = express();
+
+app.disable('x-powered-by');
 
 hbs.registerPartials(path.join(__dirname, "./views/partials"));
 hbs.registerHelper("is", function (a, b) {
@@ -17,11 +20,14 @@ app.use(express.static(publicDirectory));
 app.use(express.urlencoded({extended: false}));
 //Parse JSON vodies (as send by API clients)
 app.use(express.json());
+app.use(cookieParser());
 
 app.set('view engine', 'hbs');
 
 //Define Routes
+app.use('/api/health', require('./routes/health'));
 app.use('/music', require('./routes/music'));
+app.use('/managers', require('./routes/managers'));
 app.use('/', require('./routes/pages'));
 
 broadcast.start();

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title="Panel"}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{> managers_nav}}
+
+    <main class="mp-main" id="contenido">
+        <header class="mp-page-head">
+            <p class="mp-eyebrow">Sesión activa</p>
+            <h1 class="mp-title">Hola, {{manager.name}}</h1>
+            <p class="mp-lede">Este es el acceso interno de FRAKTAL.</p>
+        </header>
+
+        {{#if notice}}<p class="mp-alert mp-alert--ok" role="status">{{notice}}</p>{{/if}}
+
+        {{#if manager.isAdmin}}
+        <section class="mp-stats" aria-label="Resumen de usuarios">
+            <article class="mp-stat">
+                <span class="mp-stat__label">Usuarios totales</span>
+                <strong class="mp-stat__value">{{stats.total}}</strong>
+            </article>
+            <article class="mp-stat">
+                <span class="mp-stat__label">Activos</span>
+                <strong class="mp-stat__value">{{stats.active}}</strong>
+            </article>
+            <article class="mp-stat">
+                <span class="mp-stat__label">Inactivos</span>
+                <strong class="mp-stat__value">{{stats.inactive}}</strong>
+            </article>
+        </section>
+
+        <section class="mp-panel" aria-labelledby="acciones-title">
+            <h2 class="mp-panel__title" id="acciones-title">Gestión de usuarios</h2>
+            <p class="mp-panel__text">Crea cuentas, asigna roles de Administrador o Editor y controla el acceso al panel.</p>
+            <div class="mp-actions">
+                <a class="mp-btn mp-btn--primary" href="/managers/users">Ver usuarios</a>
+                <a class="mp-btn mp-btn--secondary" href="/managers/users/new">Nuevo usuario</a>
+            </div>
+        </section>
+        {{else}}
+        <section class="mp-panel" aria-labelledby="cuenta-title">
+            <h2 class="mp-panel__title" id="cuenta-title">Tu cuenta</h2>
+            <p class="mp-panel__text">Tu rol actual es <strong>Editor</strong>. Desde aquí puedes actualizar tu contraseña. La gestión de usuarios está a cargo de las cuentas con rol Administrador.</p>
+            <div class="mp-actions">
+                <a class="mp-btn mp-btn--primary" href="/managers/password">Cambiar contraseña</a>
+            </div>
+        </section>
+        {{/if}}
+    </main>
+</body>
+
+</html>

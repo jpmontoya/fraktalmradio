@@ -1,0 +1,28 @@
+<header class="mp-header">
+    <a class="mp-brand" href="/managers" aria-label="Panel FRAKTAL, ir al inicio del panel">
+        <span class="mp-brand__mark"><img src="/images/Logo.png" alt="" width="44" height="38"></span>
+        <span class="mp-brand__word">FRAKTAL</span>
+        <span class="mp-brand__tag">Panel</span>
+    </a>
+
+    <nav class="mp-nav" aria-label="Panel">
+        <ul>
+            <li><a class="{{#if (is currentPath "/")}}is-active{{/if}}" href="/managers">Inicio</a></li>
+            {{#if manager.isAdmin}}
+            <li><a class="{{#if (is currentPath "/users")}}is-active{{/if}}" href="/managers/users">Usuarios</a></li>
+            {{/if}}
+            <li><a class="{{#if (is currentPath "/password")}}is-active{{/if}}" href="/managers/password">Contraseña</a></li>
+        </ul>
+    </nav>
+
+    <div class="mp-account">
+        <span class="mp-account__who">
+            <span class="mp-account__name">{{manager.name}}</span>
+            <span class="mp-account__email">{{manager.email}}</span>
+        </span>
+        <form method="post" action="/managers/logout">
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+            <button class="mp-btn mp-btn--ghost" type="submit">Salir</button>
+        </form>
+    </div>
+</header>

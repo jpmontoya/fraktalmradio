@@ -19,7 +19,8 @@
     "hbs": "^4.1.1",
     "jsonwebtoken": "^8.5.1",
     "music-metadata": "^13.6.4",
-    "mysql": "^2.18.1"
+    "mysql": "^2.18.1",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "nodemon": "^2.0.4"

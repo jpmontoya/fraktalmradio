@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A0908">
+    <title>{{title}} — FRAKTAL</title>
+    <link rel="icon" href="/images/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/managers.css">
+</head>
+
+<body class="mp-body mp-body--login">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+
+    <main class="mp-login" id="contenido">
+        <section class="mp-login__card" aria-labelledby="login-title">
+            <a class="mp-brand" href="/" aria-label="FRAKTAL, ir al inicio">
+                <span class="mp-brand__mark"><img src="/images/Logo.png" alt="" width="44" height="38"></span>
+                <span class="mp-brand__word">FRAKTAL</span>
+            </a>
+
+            <p class="mp-eyebrow">Panel interno</p>
+            <h1 class="mp-title" id="login-title">Acceso</h1>
+            <p class="mp-lede">Ingresa con tu cuenta para administrar el panel.</p>
+
+            {{#if notice}}<p class="mp-alert mp-alert--ok" role="status">{{notice}}</p>{{/if}}
+            {{#if lockRemaining}}
+            <div class="mp-alert mp-alert--locked" role="alert">
+                <strong>Cuenta bloqueada temporalmente</strong>
+                <span class="mp-alert__detail">Demasiados intentos fallidos. Podrás intentarlo de nuevo en <strong>{{lockRemaining}}</strong>.</span>
+            </div>
+            {{else}}
+            {{#if error}}<p class="mp-alert mp-alert--error" role="alert">{{error}}</p>{{/if}}
+            {{/if}}
+
+            <form class="mp-form" method="post" action="/managers/login" novalidate>
+                <input type="hidden" name="_csrf" value="{{csrfToken}}">
+
+                <div class="mp-field">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" value="{{email}}" autocomplete="username" required maxlength="254">
+                </div>
+
+                <div class="mp-field">
+                    <label for="password">Contraseña</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+                </div>
+
+                <button class="mp-btn mp-btn--primary mp-btn--full" type="submit">Ingresar</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>
