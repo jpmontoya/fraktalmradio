@@ -58,8 +58,8 @@
                             <td data-label="Último ingreso">{{last_login_text}}</td>
                             <td data-label="Acciones">
                                 <div class="mp-row-actions">
-                                    <a class="mp-btn mp-btn--small mp-btn--secondary" href="{{basePath}}/managers/users/{{id}}/edit">Editar</a>
-                                    <form method="post" action="{{basePath}}/managers/users/{{id}}/status">
+                                    <a class="mp-btn mp-btn--small mp-btn--secondary" href="{{@root.basePath}}/managers/users/{{id}}/edit">Editar</a>
+                                    <form method="post" action="{{@root.basePath}}/managers/users/{{id}}/status">
                                         <input type="hidden" name="_csrf" value="{{@root.csrfToken}}">
                                         {{#if is_active}}
                                         <input type="hidden" name="is_active" value="0">

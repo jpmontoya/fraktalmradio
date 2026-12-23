@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title="Música"}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{> managers_nav}}
+
+    <main class="mp-main" id="contenido">
+        <header class="mp-page-head">
+            <p class="mp-eyebrow">Administración</p>
+            <h1 class="mp-title">Música</h1>
+            <p class="mp-lede">Sube canciones a la emisión y administra los datos que se muestran en el reproductor.</p>
+        </header>
+
+        {{#if notice}}<p class="mp-alert mp-alert--ok" role="status">{{notice}}</p>{{/if}}
+        {{#if alert}}<p class="mp-alert mp-alert--error" role="alert">{{alert}}</p>{{/if}}
+
+        <section class="mp-panel mp-music-upload" aria-labelledby="upload-title">
+            <h2 class="mp-panel__title" id="upload-title">Subir canción</h2>
+            <p class="mp-panel__text">Archivo MP3 de hasta {{maxUploadMb}} MB. Los metadatos guardados aquí son los que verá el reproductor.</p>
+
+            <form class="mp-form mp-music-form" method="post" action="{{basePath}}/managers/music" enctype="multipart/form-data" novalidate>
+                <input type="hidden" name="_csrf" value="{{csrfToken}}">
+
+                <div class="mp-music-grid">
+                    <div class="mp-field mp-field--full">
+                        <label for="audio">Archivo de audio</label>
+                        <input id="audio" name="audio" type="file" accept=".mp3,audio/mpeg" required {{#if errors.audio}}aria-describedby="audio-error" aria-invalid="true"{{/if}}>
+                        {{#if errors.audio}}<p class="mp-field__error" id="audio-error">{{errors.audio}}</p>{{/if}}
+                    </div>
+
+                    <div class="mp-field">
+                        <label for="artist">Artista o banda</label>
+                        <input id="artist" name="artist" type="text" value="{{form.artist}}" autocomplete="off" required maxlength="200" {{#if errors.artist}}aria-describedby="artist-error" aria-invalid="true"{{/if}}>
+                        {{#if errors.artist}}<p class="mp-field__error" id="artist-error">{{errors.artist}}</p>{{/if}}
+                    </div>
+
+                    <div class="mp-field">
+                        <label for="title">Título</label>
+                        <input id="title" name="title" type="text" value="{{form.title}}" autocomplete="off" required maxlength="200" {{#if errors.title}}aria-describedby="title-error" aria-invalid="true"{{/if}}>
+                        {{#if errors.title}}<p class="mp-field__error" id="title-error">{{errors.title}}</p>{{/if}}
+                    </div>
+
+                    <div class="mp-field">
+                        <label for="genre">Género</label>
+                        <select id="genre" name="genre" required {{#if errors.genre}}aria-describedby="genre-error" aria-invalid="true"{{/if}}>
+                            <option value="" {{#unless form.genre}}selected{{/unless}} disabled>Selecciona un género</option>
+                            {{#each genreOptions}}
+                            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+                            {{/each}}
+                        </select>
+                        {{#if errors.genre}}<p class="mp-field__error" id="genre-error">{{errors.genre}}</p>{{/if}}
+                    </div>
+                </div>
+
+                <div class="mp-actions">
+                    <button class="mp-btn mp-btn--primary" type="submit">Subir canción</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="mp-panel mp-panel--flush mp-music-list" aria-labelledby="music-list-title">
+            <div class="mp-panel__bar">
+                <h2 class="mp-panel__title" id="music-list-title">Canciones registradas</h2>
+                <span class="mp-count">{{tracks.length}}</span>
+            </div>
+
+            <div class="mp-table-wrap">
+                <table class="mp-table mp-music-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Canción</th>
+                            <th scope="col">Género</th>
+                            <th scope="col">Archivo</th>
+                            <th scope="col">Subida</th>
+                            <th scope="col"><span class="mp-sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each tracks}}
+                        <tr>
+                            <td data-label="Canción">
+                                <span class="mp-track-cell">
+                                    <span class="mp-track__title">{{title}}</span>
+                                    <span class="mp-track__artist">{{artist}}</span>
+                                </span>
+                            </td>
+                            <td data-label="Género"><span class="mp-badge mp-badge--genre">{{genre}}</span></td>
+                            <td data-label="Archivo">
+                                <span class="mp-track-cell">
+                                    {{#if file_exists}}
+                                    <span class="mp-status mp-status--on">Disponible</span>
+                                    {{else}}
+                                    <span class="mp-status mp-status--off">Archivo faltante</span>
+                                    {{/if}}
+                                    <span class="mp-track__file">{{file_name}}</span>
+                                </span>
+                            </td>
+                            <td data-label="Subida">
+                                <span class="mp-track-cell">
+                                    <span>{{created_text}}</span>
+                                    <span class="mp-track__file">{{uploaded_by_name}}</span>
+                                </span>
+                            </td>
+                            <td data-label="Acciones">
+                                <div class="mp-row-actions">
+                                    <a class="mp-btn mp-btn--small mp-btn--secondary" href="{{@root.basePath}}/managers/music/{{id}}/edit">Editar</a>
+                                    <a class="mp-btn mp-btn--small mp-btn--danger-ghost" href="{{@root.basePath}}/managers/music/{{id}}/delete">Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td class="mp-empty" colspan="5">Aún no hay canciones subidas desde el panel.</td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

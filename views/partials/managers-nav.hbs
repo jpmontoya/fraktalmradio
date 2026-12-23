@@ -9,7 +9,8 @@
         <ul>
             <li><a class="{{#if (is currentPath "/")}}is-active{{/if}}" href="{{basePath}}/managers">Inicio</a></li>
             {{#if manager.isAdmin}}
-            <li><a class="{{#if (is currentPath "/users")}}is-active{{/if}}" href="{{basePath}}/managers/users">Usuarios</a></li>
+            <li><a class="{{#if (startsWith currentPath "/users")}}is-active{{/if}}" href="{{basePath}}/managers/users">Usuarios</a></li>
+            <li><a class="{{#if (startsWith currentPath "/music")}}is-active{{/if}}" href="{{basePath}}/managers/music">Música</a></li>
             {{/if}}
             <li><a class="{{#if (is currentPath "/password")}}is-active{{/if}}" href="{{basePath}}/managers/password">Contraseña</a></li>
         </ul>

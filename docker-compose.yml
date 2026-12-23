@@ -61,13 +61,14 @@ services:
       DATABASE_URL: postgres://fraktal_app:${MANAGERS_DB_PASSWORD:?set MANAGERS_DB_PASSWORD in .env}@postgres:5432/postgrest_fraktal
       BASE_PATH: ${BASE_PATH:-}
       MANAGERS_COOKIE_SECURE: ${MANAGERS_COOKIE_SECURE:-false}
+      MUSIC_MAX_UPLOAD_BYTES: ${MUSIC_MAX_UPLOAD_BYTES:-52428800}
     depends_on:
       postgres:
         condition: service_healthy
       postgrest:
         condition: service_healthy
     volumes:
-      - ./music:/app/music:ro
+      - ./music:/app/music
     restart: unless-stopped
     networks:
       - default

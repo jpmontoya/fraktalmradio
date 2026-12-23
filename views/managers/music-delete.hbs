@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title="Eliminar canción"}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{> managers_nav}}
+
+    <main class="mp-main mp-main--narrow" id="contenido">
+        <header class="mp-page-head">
+            <p class="mp-eyebrow">Administración</p>
+            <h1 class="mp-title">Eliminar canción</h1>
+            <p class="mp-lede">Revisa la canción antes de quitarla de la biblioteca y de la emisión.</p>
+        </header>
+
+        <section class="mp-panel mp-confirm" aria-labelledby="delete-title">
+            <p class="mp-eyebrow">Confirmación</p>
+            <h2 class="mp-panel__title" id="delete-title">{{track.title}}</h2>
+            <p class="mp-panel__text">{{track.artist}} · {{track.genre}}</p>
+
+            <p class="mp-alert mp-alert--error">Esta acción eliminará el archivo MP3 y sus datos del panel. No se puede deshacer.</p>
+
+            <form method="post" action="{{basePath}}/managers/music/{{track.id}}/delete">
+                <input type="hidden" name="_csrf" value="{{csrfToken}}">
+                <div class="mp-actions">
+                    <button class="mp-btn mp-btn--danger" type="submit">Eliminar definitivamente</button>
+                    <a class="mp-btn mp-btn--ghost" href="{{basePath}}/managers/music">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

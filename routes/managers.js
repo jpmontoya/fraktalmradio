@@ -192,6 +192,8 @@ router.use(function (req, res, next) {
     next();
 });
 
+router.use("/music", require("./managers-music"));
+
 router.get("/", asyncRoute(async function (req, res) {
     if (!req.manager) {
         return renderLogin(req, res, {

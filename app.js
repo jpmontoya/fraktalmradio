@@ -13,6 +13,9 @@ hbs.registerPartials(path.join(__dirname, "./views/partials"));
 hbs.registerHelper("is", function (a, b) {
     return a === b;
 });
+hbs.registerHelper("startsWith", function (value, prefix) {
+    return String(value || "").indexOf(String(prefix || "")) === 0;
+});
 
 const publicDirectory = path.join(__dirname, './public');
 app.use(paths.middleware);

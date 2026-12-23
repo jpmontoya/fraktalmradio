@@ -29,6 +29,7 @@ router.get("/audio/:id", function (req, res) {
         if (!error) return;
 
         if (res.headersSent) {
+            console.error("[music] Error sirviendo canción tras enviar cabeceras: " + error.message);
             res.end();
             return;
         }

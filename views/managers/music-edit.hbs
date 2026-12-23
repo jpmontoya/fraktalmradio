@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    {{> managers_head title="Editar canción"}}
+</head>
+
+<body class="mp-body">
+    <a class="mp-skip" href="#contenido">Saltar al contenido</a>
+    {{> managers_nav}}
+
+    <main class="mp-main mp-main--narrow" id="contenido">
+        <header class="mp-page-head">
+            <p class="mp-eyebrow">Administración</p>
+            <h1 class="mp-title">Editar canción</h1>
+            <p class="mp-lede">Actualiza artista, título y género. El archivo MP3 no cambia y la emisión usará estos datos.</p>
+        </header>
+
+        <form class="mp-form mp-panel mp-music-form" method="post" action="{{basePath}}/managers/music/{{track.id}}" novalidate>
+            <input type="hidden" name="_csrf" value="{{csrfToken}}">
+
+            <div class="mp-music-grid">
+                <div class="mp-field">
+                    <label for="artist">Artista o banda</label>
+                    <input id="artist" name="artist" type="text" value="{{form.artist}}" autocomplete="off" required maxlength="200" {{#if errors.artist}}aria-describedby="artist-error" aria-invalid="true"{{/if}}>
+                    {{#if errors.artist}}<p class="mp-field__error" id="artist-error">{{errors.artist}}</p>{{/if}}
+                </div>
+
+                <div class="mp-field">
+                    <label for="title">Título</label>
+                    <input id="title" name="title" type="text" value="{{form.title}}" autocomplete="off" required maxlength="200" {{#if errors.title}}aria-describedby="title-error" aria-invalid="true"{{/if}}>
+                    {{#if errors.title}}<p class="mp-field__error" id="title-error">{{errors.title}}</p>{{/if}}
+                </div>
+
+                <div class="mp-field">
+                    <label for="genre">Género</label>
+                    <select id="genre" name="genre" required {{#if errors.genre}}aria-describedby="genre-error" aria-invalid="true"{{/if}}>
+                        <option value="" {{#unless form.genre}}selected{{/unless}} disabled>Selecciona un género</option>
+                        {{#each genreOptions}}
+                        <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+                        {{/each}}
+                    </select>
+                    {{#if errors.genre}}<p class="mp-field__error" id="genre-error">{{errors.genre}}</p>{{/if}}
+                </div>
+            </div>
+
+            <p class="mp-file-note">Archivo actual: <code>{{track.file_name}}</code></p>
+
+            <div class="mp-actions">
+                <button class="mp-btn mp-btn--primary" type="submit">Guardar cambios</button>
+                <a class="mp-btn mp-btn--ghost" href="{{basePath}}/managers/music">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+
+</html>
