@@ -1,6 +1,7 @@
 const express = require("express");
 const db = require("../lib/db");
 const auth = require("../lib/managers/auth");
+const paths = require("../lib/managers/base-path");
 
 const router = express.Router();
 
@@ -168,6 +169,8 @@ async function getUserRoleIds(id, client) {
 }
 
 router.use(function managersHeaders(req, res, next) {
+    req.basePath = paths.getBasePath(req);
+    res.locals.basePath = req.basePath;
     res.set("Cache-Control", "no-store");
     res.set("X-Robots-Tag", "noindex, nofollow");
     res.set("X-Content-Type-Options", "nosniff");
@@ -197,7 +200,7 @@ router.get("/", asyncRoute(async function (req, res) {
     }
 
     if (req.manager.mustChangePassword) {
-        return res.redirect(303, "/managers/password");
+        return res.redirect(303, paths.managerUrl(req, "/password"));
     }
 
     let stats = null;
@@ -219,7 +222,7 @@ router.get("/", asyncRoute(async function (req, res) {
 }));
 
 router.get("/login", function (req, res) {
-    res.redirect(303, "/managers");
+    res.redirect(303, paths.managerUrl(req, ""));
 });
 
 router.post("/login", asyncRoute(async function (req, res) {
@@ -227,7 +230,7 @@ router.post("/login", asyncRoute(async function (req, res) {
     const password = String((req.body && req.body.password) || "");
 
     if (!auth.validLoginCsrf(req)) {
-        auth.clearLoginCsrfCookie(res);
+        auth.clearLoginCsrfCookie(req, res);
         return renderLogin(req, res, {
             status: 403,
             email: email,
@@ -308,19 +311,19 @@ router.post("/login", asyncRoute(async function (req, res) {
     );
 
     const session = await auth.createSession(user.id);
-    auth.setSessionCookie(res, session.token);
-    auth.clearLoginCsrfCookie(res);
+    auth.setSessionCookie(req, res, session.token);
+    auth.clearLoginCsrfCookie(req, res);
 
     if (user.must_change_password) {
-        return res.redirect(303, "/managers/password");
+        return res.redirect(303, paths.managerUrl(req, "/password"));
     }
-    res.redirect(303, "/managers");
+    res.redirect(303, paths.managerUrl(req, ""));
 }));
 
 router.post("/logout", auth.requireAuth, auth.verifyCsrf, asyncRoute(async function (req, res) {
     await auth.deleteSession(req.cookies[auth.SESSION_COOKIE]);
-    auth.clearSessionCookie(res);
-    res.redirect(303, "/managers?logout=1");
+    auth.clearSessionCookie(req, res);
+    res.redirect(303, paths.managerUrl(req, "?logout=1"));
 }));
 
 router.get("/password", auth.requireAuth, function (req, res) {
@@ -365,8 +368,8 @@ router.post("/password", auth.requireAuth, auth.verifyCsrf, asyncRoute(async fun
     );
     const row = result.rows[0];
     if (!row) {
-        auth.clearSessionCookie(res);
-        return res.redirect(303, "/managers");
+        auth.clearSessionCookie(req, res);
+        return res.redirect(303, paths.managerUrl(req, ""));
     }
 
     if (!(await auth.verifyPassword(currentPassword, row.password_hash))) {
@@ -387,8 +390,8 @@ router.post("/password", auth.requireAuth, auth.verifyCsrf, asyncRoute(async fun
     });
 
     const session = await auth.createSession(req.manager.id);
-    auth.setSessionCookie(res, session.token);
-    res.redirect(303, "/managers?password=changed");
+    auth.setSessionCookie(req, res, session.token);
+    res.redirect(303, paths.managerUrl(req, "?password=changed"));
 }));
 
 router.get("/users", auth.requireAdmin, asyncRoute(async function (req, res) {
@@ -490,7 +493,7 @@ router.post("/users", auth.requireAdmin, auth.verifyCsrf, asyncRoute(async funct
         throw error;
     }
 
-    res.redirect(303, "/managers/users?notice=created");
+    res.redirect(303, paths.managerUrl(req, "/users?notice=created"));
 }));
 
 router.get("/users/:id/edit", auth.requireAdmin, asyncRoute(async function (req, res) {
@@ -621,7 +624,7 @@ router.post("/users/:id", auth.requireAdmin, auth.verifyCsrf, asyncRoute(async f
         throw error;
     }
 
-    res.redirect(303, "/managers/users?notice=updated");
+    res.redirect(303, paths.managerUrl(req, "/users?notice=updated"));
 }));
 
 router.post("/users/:id/status", auth.requireAdmin, auth.verifyCsrf, asyncRoute(async function (req, res) {
@@ -690,7 +693,7 @@ router.post("/users/:id/status", auth.requireAdmin, auth.verifyCsrf, asyncRoute(
         throw error;
     }
 
-    res.redirect(303, "/managers/users?notice=status");
+    res.redirect(303, paths.managerUrl(req, "/users?notice=status"));
 }));
 
 router.post("/users/:id/password", auth.requireAdmin, auth.verifyCsrf, asyncRoute(async function (req, res) {
@@ -731,7 +734,7 @@ router.post("/users/:id/password", auth.requireAdmin, auth.verifyCsrf, asyncRout
         await auth.deleteUserSessions(user.id, client);
     });
 
-    res.redirect(303, "/managers/users?notice=reset");
+    res.redirect(303, paths.managerUrl(req, "/users?notice=reset"));
 }));
 
 router.use(function (req, res) {

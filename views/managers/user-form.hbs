@@ -22,7 +22,7 @@
             </p>
         </header>
 
-        <form class="mp-form mp-panel" method="post" action="{{#if isNew}}/managers/users{{else}}/managers/users/{{userId}}{{/if}}" novalidate>
+        <form class="mp-form mp-panel" method="post" action="{{basePath}}{{#if isNew}}/managers/users{{else}}/managers/users/{{userId}}{{/if}}" novalidate>
             <input type="hidden" name="_csrf" value="{{csrfToken}}">
 
             <div class="mp-field">
@@ -78,12 +78,12 @@
 
             <div class="mp-actions">
                 <button class="mp-btn mp-btn--primary" type="submit">{{#if isNew}}Crear usuario{{else}}Guardar cambios{{/if}}</button>
-                <a class="mp-btn mp-btn--ghost" href="/managers/users">Cancelar</a>
+                <a class="mp-btn mp-btn--ghost" href="{{basePath}}/managers/users">Cancelar</a>
             </div>
         </form>
 
         {{#unless isNew}}
-        <form class="mp-form mp-panel mp-reset" method="post" action="/managers/users/{{userId}}/password" novalidate>
+        <form class="mp-form mp-panel mp-reset" method="post" action="{{basePath}}/managers/users/{{userId}}/password" novalidate>
             <input type="hidden" name="_csrf" value="{{csrfToken}}">
             <h2 class="mp-panel__title">Restablecer contraseña</h2>
             <p class="mp-panel__text">Asigna una contraseña temporal. Se cerrarán todas las sesiones del usuario y deberá cambiarla al ingresar.</p>

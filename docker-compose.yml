@@ -59,6 +59,7 @@ services:
       MUSIC_DIR: /app/music
       POSTGREST_URL: http://postgrest:3000
       DATABASE_URL: postgres://fraktal_app:${MANAGERS_DB_PASSWORD:?set MANAGERS_DB_PASSWORD in .env}@postgres:5432/postgrest_fraktal
+      BASE_PATH: ${BASE_PATH:-}
       MANAGERS_COOKIE_SECURE: ${MANAGERS_COOKIE_SECURE:-false}
     depends_on:
       postgres:

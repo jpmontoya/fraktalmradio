@@ -38,8 +38,8 @@
             <h2 class="mp-panel__title" id="acciones-title">Gestión de usuarios</h2>
             <p class="mp-panel__text">Crea cuentas, asigna roles de Administrador o Editor y controla el acceso al panel.</p>
             <div class="mp-actions">
-                <a class="mp-btn mp-btn--primary" href="/managers/users">Ver usuarios</a>
-                <a class="mp-btn mp-btn--secondary" href="/managers/users/new">Nuevo usuario</a>
+                <a class="mp-btn mp-btn--primary" href="{{basePath}}/managers/users">Ver usuarios</a>
+                <a class="mp-btn mp-btn--secondary" href="{{basePath}}/managers/users/new">Nuevo usuario</a>
             </div>
         </section>
         {{else}}
@@ -47,7 +47,7 @@
             <h2 class="mp-panel__title" id="cuenta-title">Tu cuenta</h2>
             <p class="mp-panel__text">Tu rol actual es <strong>Editor</strong>. Desde aquí puedes actualizar tu contraseña. La gestión de usuarios está a cargo de las cuentas con rol Administrador.</p>
             <div class="mp-actions">
-                <a class="mp-btn mp-btn--primary" href="/managers/password">Cambiar contraseña</a>
+                <a class="mp-btn mp-btn--primary" href="{{basePath}}/managers/password">Cambiar contraseña</a>
             </div>
         </section>
         {{/if}}

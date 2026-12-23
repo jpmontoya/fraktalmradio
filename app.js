@@ -3,6 +3,7 @@ const path = require("path");
 const hbs = require("hbs");
 const cookieParser = require("cookie-parser");
 const broadcast = require("./lib/music/broadcast");
+const paths = require("./lib/managers/base-path");
 
 const app = express();
 
@@ -14,6 +15,7 @@ hbs.registerHelper("is", function (a, b) {
 });
 
 const publicDirectory = path.join(__dirname, './public');
+app.use(paths.middleware);
 app.use(express.static(publicDirectory));
 app.use('/managers/assets', express.static(path.join(publicDirectory, './managers-assets')));
 
