@@ -15,6 +15,7 @@ hbs.registerHelper("is", function (a, b) {
 
 const publicDirectory = path.join(__dirname, './public');
 app.use(express.static(publicDirectory));
+app.use('/managers/assets', express.static(path.join(publicDirectory, './managers-assets')));
 
 //Parse URL-encoded vodies (as send by HTML forms)
 app.use(express.urlencoded({extended: false}));
